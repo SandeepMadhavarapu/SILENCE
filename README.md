@@ -4,6 +4,17 @@
 
 **What makes this testable.** NYC's FloodNet network has hundreds of ultrasonic street sensors that measure flood depth on their own. We compare what the sensors measured against what people reported, storm by storm, 2021 to 2026.
 
+## System overview
+
+[Read the analysis ↗](https://github.com/SandeepMadhavarapu/SILENCE/blob/main/docs/robustness.md) · [More projects](https://github.com/SandeepMadhavarapu)
+
+```mermaid
+flowchart LR
+  A["FloodNet + 311"] --> B["Match by storm and location"] --> C["Rank inspection sites"]
+```
+
+In an exploratory ranking of streets with no reports, radar and sensor history put 58% of silent floods in the top ten per storm. Adding 311 context gained 1.6 percentage points, with a 95% interval from −1.4 to +5.7. The evidence was inconclusive.
+
 ## What we found so far (real data, latest 5 storms held out)
 - **59 storms, 6,394 sensor-storms, 209 measured floods of 4 in or more.**
 - **76 of those floods were silent (36%, storm-bootstrap 95% CI 29% to 51%):** zero street-flooding 311 requests within 500 m during the storm or the next 24 hours. Example: 19 in of water at Woodhull Ave and 193rd St, Queens (Oct 30, 2025), with no report within 500 m. Silent floods are shallower than reported ones (median 144 mm vs 255 mm).
