@@ -1,0 +1,15 @@
+Checking synthetic xgboost
+PASS xgboost 47
+Checking synthetic tda
+PASS tda
+Checking synthetic graph
+PASS graph 16
+Sampling 2 chains for 1_200 tune and 1_200 draw iterations (2_400 + 2_400 draws total) took 15 seconds.
+PASS joint 47
+Sampling 2 chains for 1_200 tune and 1_200 draw iterations (2_400 + 2_400 draws total) took 30 seconds.
+PASS spatial 47
+47 passed, 4 warnings in 7.31s
+requests BLOCKED HTTP Error 503: Service Unavailable
+sites BLOCKED HTTP Error 503: Service Unavailable
+events BLOCKED HTTP Error 503: Service Unavailable
+No uptime, negative labels or accuracy verified.

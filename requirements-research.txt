@@ -1,0 +1,10 @@
+-r requirements-demo.txt
+-e .[dev]
+xgboost>=2
+pymc>=5.16,<6
+arviz>=0.18
+geopandas>=1
+rasterio>=1.4
+h3>=4,<5
+sqlalchemy>=2.0,<2.1
+pygrib>=2.1

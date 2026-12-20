@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: silence-ruff
+        name: SILENCE lint
+        entry: .venv/Scripts/python.exe -m ruff check src tests scripts
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: silence-tests
+        name: SILENCE unit tests
+        entry: .venv/Scripts/python.exe -m pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true

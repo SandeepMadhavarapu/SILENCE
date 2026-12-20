@@ -1,0 +1,22 @@
+name: silence-local
+services:
+  replay:
+    build:
+      context: .
+      target: demo
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/storms',timeout=3)"]
+      interval: 5s
+      retries: 12
+  research:
+    profiles: ["research"]
+    build:
+      context: .
+      target: research
+    volumes:
+      - tracking:/app/.local
+      - reports:/app/reports/generated
+volumes:
+  tracking:
+  reports:

@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILENCE · Flood observations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#13283f;font:14px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;--blue:#174ada;--line:#dce3ea;--muted:#50647b}
+main,.bar{max-width:1390px;margin:auto;padding:0 4%}header{background:#0e243c;color:white}.bar,.flex,nav,.key,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{height:65px}.brand{font-size:21px;letter-spacing:-.7px;font-weight:700}.bar svg{width:35px}.bar span{border-left:1px solid #52667a;padding-left:17px;color:#c1d2e6}.bar strong{margin-left:auto;font-size:13px;color:#ffda9a;font-weight:500}
+button,select{font:inherit;font-weight:600;cursor:pointer;color:inherit;border:1px solid #cbd6e0;background:white;border-radius:7px;min-height:39px;padding:0 13px}button:hover,select:hover{background:#edf3fd}button:focus-visible,select:focus-visible{outline:3px solid #f58e22;outline-offset:2px}button:disabled{opacity:.5;cursor:wait}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.1vw,43px);font-weight:650;letter-spacing:-1.65px;line-height:1.15}h2{font-size:18px;letter-spacing:-.4px}p,small,.sub{color:var(--muted)}p{margin-top:6px}small{font-size:12px}.hero{justify-content:space-between;margin:29px 0 22px}.primary{background:var(--blue);color:white;border-color:var(--blue);padding:0 19px;min-height:44px}.primary:hover{background:#1039a9}
+nav{gap:0}nav button{border-radius:0;margin-left:-1px;padding:0 12px;font-size:18px}nav button:first-child{border-radius:7px 0 0 7px;margin:0}nav button:last-child{border-radius:0 7px 7px 0}nav select{border-radius:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(355px,1fr);gap:18px}
+article,details,.summary{background:white;border:1px solid var(--line);border-radius:12px;padding:21px;min-width:0}.between{justify-content:space-between}.summary{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:18px;padding:15px 0}.summary div{padding:0 22px;border-right:1px solid var(--line)}.summary div:last-child{border:0}.summary b{display:block;font-size:24px;letter-spacing:-.8px}.summary span{color:var(--muted);font-size:13px}
+#grid{display:grid;gap:4px;margin:19px 0 12px}.tile{border:none;border-radius:5px;position:relative;display:grid;place-content:center;min-height:clamp(47px,4.25vw,67px);font-size:16px;padding:0;line-height:1.22}.tile span{font-size:11px;font-weight:500}.tile:hover{box-shadow:inset 0 0 0 2px #142b43}.tile.sel{outline:3px solid #e57520;outline-offset:1px;z-index:1}.tile i{position:absolute;top:2px;right:4px;font:700 12px Arial}.empty{background:repeating-linear-gradient(135deg,#eef1f4,#eef1f4 4px,#d7dee6 4px,#d7dee6 5px);display:grid;place-items:center;color:#536579}
+.key{gap:7px;color:var(--muted);font-size:12px}.scale{height:9px;width:110px;border-radius:2px;background:linear-gradient(90deg,#edf6fb,#8cc6e4,#397ed1,#09275c)}.detail{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}.detail b{font-size:16px}.detail p{font-size:13px}
+.line{display:grid;grid-template-columns:22px 43px 1fr 56px 56px;gap:6px;width:100%;border:none;border-radius:0;padding:0 5px;text-align:left;min-height:39px;border-bottom:1px solid #eaf0f5;font-weight:500;font-size:13px}.line.sel{background:#eaf1ff;box-shadow:inset 3px 0 var(--blue)}.line span:nth-last-child(-n+2){text-align:right}.line em{font-style:normal;color:var(--muted)}.track{height:2px;background:#d9e1ed;position:relative}.track i,.track b{position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:var(--blue)}.track i{border:2px solid #586d84;background:white;width:12px;height:12px}.blue{color:var(--blue)}.head{color:var(--muted);font-size:12px;margin-top:9px}.rank p{font-size:13px}.rank .key{margin-top:15px}.result{padding:12px 15px;background:#e5eefc;margin-bottom:16px;border-left:3px solid var(--blue)}
+details{margin:17px 0 34px}summary{cursor:pointer;font-weight:600}details p{max-width:92ch;margin:12px 0}#footer{margin:16px 0;justify-content:space-between}#error{color:#9e3712} [hidden]{display:none!important}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.tile{min-height:60px}.line{min-height:44px}}
+@media(max-width:600px){.bar span{display:none}.bar{height:55px;gap:7px}.bar strong{font-size:11px}.hero{margin:20px 0 14px}article,details{padding:13px}.summary{grid-template-columns:1fr 1fr;row-gap:12px;padding:12px 0}.summary div{padding:0 12px}.summary b{font-size:20px}.summary div:nth-child(2){border:0}.tile{font-size:12px;min-height:45px}.tile span{font-size:10px}.tile i{top:0;right:1px;font-size:9px}#grid{gap:3px}.actions{gap:7px;width:100%}.actions select,nav button{padding:0 7px}.primary{flex:1;font-size:13px;padding:0 6px}.line{grid-template-columns:17px 33px 1fr 47px 48px;padding:0 3px}.bar svg{width:27px}.brand{font-size:18px}.key{font-size:11px}.scale{width:78px}h2{font-size:17px}}
+
+.stage{position:relative;background:#061729;color:#fff;overflow:hidden;border-radius:15px;margin-bottom:16px;isolation:isolate}
+.stage canvas{width:100%;height:365px;display:block;touch-action:pan-y}
+.overlay{position:absolute;top:27px;left:3%;pointer-events:none;max-width:33%}.overlay h2{font-size:29px;line-height:1.1;margin:14px 0 8px;letter-spacing:-1px}.overlay p{color:#aec8db;font-size:13px}.overlay strong{font-size:14px;color:#7df3ed}.overlay small{color:#aac6dc}
+#readout{font-size:32px;letter-spacing:-1px;font-weight:600;margin-top:22px}
+#transport{display:flex;align-items:center;gap:14px;padding:13px 3%;background:#0c2338;border-top:1px solid #23425b}
+#transport button{background:#193750;color:white;border:1px solid #395871;white-space:nowrap}
+#transport #play{background:#83f6e0;color:#092739;min-width:100px}
+#scrub{flex:1;min-width:0;accent-color:#89f9de;cursor:pointer}
+#transport small{color:#c0d7e8}
+#pick{position:absolute;top:18px;right:20px;background:#112b42;color:white;border-color:#42617b}
+.hero{margin:18px 0}h1{font-size:32px}
+@media(max-width:740px){.stage canvas{height:380px}.overlay{max-width:95%;top:16px;left:5%}.overlay p{font-size:12px;max-width:90%}.overlay h2{font-size:21px;margin:10px 0 0}#readout{font-size:20px;margin:3px 0}#pick{right:9px;top:9px;font-size:12px;min-height:30px;padding:0 4px}#transport{gap:6px;font-size:12px}#transport #play{min-width:74px;padding:0 5px}#transport button{padding:0 6px}#transport small{display:none}}
+
+.stage{background:#061423;box-shadow:0 12px 28px #0a233818}
+.stage canvas{height:423px;cursor:crosshair}
+.overlay{top:32px}.overlay h2{font-size:clamp(24px,2.35vw,36px);letter-spacing:-1.1px;line-height:1.08}
+.overlay p{font-size:14px;max-width:32ch}
+#readout{font-size:26px;margin-top:19px}
+#duo{margin-top:12px;display:grid;gap:6px;font-size:13px;color:#aec8db}
+#duo b{color:white;font-weight:500}
+#duo .cyan{color:#7bf4eb}#duo .gold{color:#ffca7d}
+#tools{display:flex;gap:8px;position:absolute;left:3%;bottom:118px}
+#tools button{background:#12304a;color:#dbecfc;border-color:#345169;font-size:13px;min-height:34px;padding:0 11px}
+#tools button:hover,#tools button[aria-pressed=true]{background:#235872}
+#transport{padding:11px 3%;gap:13px}
+#history{display:flex;align-items:end;height:42px;gap:4px;flex:1}
+#history button{position:relative;flex:1;background:transparent;border:none;padding:0;height:100%;min-width:0}
+#history i{position:absolute;bottom:0;left:0;width:100%;background:#426988;border-radius:2px 2px 0 0}
+#history button[aria-current=true] i{background:#87f6de}
+#history button:hover i{background:#f8c688}
+#scrub{position:absolute;opacity:0;width:1px;height:1px}
+#scrub:focus{position:static;opacity:1;width:90px}
+#transport small{max-width:140px;line-height:1.25}
+#step{font-size:13px}
+#tools{bottom:87px}
+@media(max-width:840px){.stage canvas{height:480px}.overlay{top:16px;left:4%;max-width:92%}.overlay h2{font-size:22px;margin:12px 0 0}.overlay p{font-size:12px;max-width:100%}#readout{font-size:18px;margin:4px 0}#duo{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin-top:3px}#which{display:none}#tools{bottom:76px}#history{gap:2px;height:32px}#transport small,#step{display:none}#transport{gap:8px}#transport button{font-size:12px;min-width:0;padding:0 7px}#transport #play{min-width:65px}#pick{right:8px;top:8px;font-size:12px;min-height:31px}}
+#history{min-width:0}#transport #history button{padding:0;min-width:0}#transport{position:relative}#transport #scrub:focus{position:absolute;top:-23px;left:10%;width:80%}@media(max-width:840px){#transport #motion{font-size:11px;padding:0 4px}} </style></head><body>
+<header><div class="bar"><svg viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="#8edbff" stroke-width="3"><path d="M1 12 Q10 2 20 9 T39 6 M1 20 Q10 10 20 17 T39 14 M1 28 Q10 18 20 25 T39 22"/></svg><div class="brand">SILENCE</div><span>Urban flood research</span><strong id="notice">Loading study…</strong></div></header>
+<main><div class="hero flex"><div><h1>Flood detection replay</h1><p>Which sites would you inspect with ten checks and no flood reports?</p></div>
+<div class="flex actions"><nav><button id="prev" aria-label="Previous storm">‹</button><select id="storm" aria-label="Storm"></select><button id="next" aria-label="Next storm">›</button></nav><button class="primary" id="show">Reveal depths</button></div></div>
+<p id="error" role="alert"></p><div id="content" hidden>
+<section class="stage"><canvas id="field" aria-label="Isometric sensor heights. Select a sensor in the grid below for exact values."></canvas>
+<div class="overlay"><strong id="episode"></strong><h2 id="metric"></h2><p id="explain"></p><div id="readout"></div><small id="which"></small><div id="duo"></div></div>
+<div id="tools"><button id="rotate">↻ Rotate</button><button id="sound" aria-pressed="false">Sound off</button><button id="focus" aria-pressed="false">Zero reports</button></div><select id="pick"  aria-label="3D field"><option value="compare">Compare models</option><option value="proxy">Reporting</option><option value="environment">Environment</option><option value="depth" disabled>Depth</option></select>
+<div id="transport"><button id="play">▶ Play</button><span id="step"></span><div id="history" aria-label="Mean rainfall by storm"></div><input type="range" min="0" value="0" id="scrub" aria-label="Storm index"><small>Mean rain · separate storms, eased transitions</small><button id="motion">Motion on</button></div></section>
+<div class="summary"  id="stats"></div><div id="result" class="result" role="status" hidden></div>
+<div class="layout"><article><div class="flex between"><h2>Sensor field</h2><select id="layer" aria-label="Sensor layer"><option value="proxy">Reporting model</option><option value="environment">Environment only</option><option value="rain">Rainfall · mm</option><option value="reports">Flood requests</option><option value="gap">Other request deficit</option><option value="unc">Entropy · bits</option><option value="depth" disabled>Depth · reveal first</option></select></div>
+<p id="caption"></p><div id="grid"></div><div class="flex between"><div class="key"><span id="lo"></span><div class="scale"></div><span id="hi"></span></div><small id="legend"></small></div>
+<div class="detail" id="detail" aria-live="polite"></div></article>
+<article class="rank"><div class="flex between"><h2>Inspection priority</h2><select id="sort" aria-label="Rank sites by"><option value="proxy">Reporting model</option><option value="environment">Environment only</option></select></div><p>Only sites with zero flood requests qualify.</p>
+<div class="key"><b class="blue">● Reporting</b> &nbsp; <b>○ Environment</b> &nbsp; 0–100% probability</div>
+<div class="line head"><span>#</span><span>Site</span><span>Model comparison</span><span>Report</span><span>Env.</span></div><div id="sites"></div><p id="note"></p></article></div>
+<div class="flex" id="footer"><small id="date"></small><button id="csv">Export storm CSV ↓</button></div>
+<details><summary>Methods, limitations and scoring</summary><p>Rain streak density follows storm mean rainfall and is illustrative. Pitch follows the selected reporting estimate. Gold outlines and solid columns share a probability scale. Zero reports filters the 3D view only. Storms are independent snapshots, not a continuous flood simulation.</p><p id="methods"></p><p>Both models use logistic regression with rainfall, elevation and impervious cover. The reporting model adds flood requests, baseline activity and other request volume relative to expectations. Its scores are estimates of the probability of depth reaching 100 mm. This study cutoff has no safety designation.</p><p>Each storm was left out while fitting its models. Both rankings use the same zero-report sites. Ties use site ID. Recall@10 divides the number of floods in the first ten by all qualifying floods. Storms with no floods or at most ten candidates are excluded from the macro average.</p><p>The deficit is expected minus observed non-flood requests. A positive value alone cannot establish a reporting outage. Binary entropy measures prediction uncertainty, not evidence of equipment failure. A sensor represents one point only.</p></details></div></main>
+<script>
+const $=id=>document.getElementById(id), pct=p=>(100*p).toFixed(1)+'%', fmt=n=>n.toFixed(1)
+let rows=[],selected,open=false,seq=0,source=''
+async function get(path){const r=await fetch(path);if(!r.ok)throw Error('Replay unavailable. Check the API and generated data.');return r.json()}
+async function load(){
+const n=++seq;$('error').textContent='';$('content').hidden=true;$('show').disabled=true
+try{
+let data=await get('/api/replay?storm='+encodeURIComponent($('storm').value)+'&reveal='+open)
+if(n!==seq)return
+if(!data.length)throw Error('No eligible sensors for this storm.')
+rows=data
+$('show').textContent=open?'Hide depths':'Reveal depths'
+$('layer').lastElementChild.disabled=!open;$('layer').lastElementChild.textContent=open?'Depth · mm':'Depth · reveal first'
+if(!open&&$('layer').value==='depth')$('layer').value='proxy'
+$('content').hidden=false;draw()
+}catch(e){if(n===seq)$('error').textContent=e.message}finally{if(n===seq)$('show').disabled=false}
+}
+function rank(k){return rows.filter(x=>x.reports===0).sort((a,b)=>b[k]-a[k]||String(a.site).localeCompare(String(b.site)))}
+function clickSite(s,id){stop();if(rows.find(r=>r.site===s)?.reports){quiet=false;$('focus').setAttribute('aria-pressed',false)}selected=s;draw();$(id).focus({preventScroll:true})}
+let timer=null,raf,heights={},dots=[],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let orientation=0,quiet=false,audio=null,enabled=false,historyKey='',lastTone=''
+function tone(x){
+ if(!enabled||!audio)return
+ const osc=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime
+ osc.frequency.value=220*Math.pow(2,x.proxy)
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.42)
+ osc.connect(g);g.connect(audio.destination);osc.start(t);osc.stop(t+.44)
+}
+$('sound').onclick=async()=>{
+ if(!audio)audio=new AudioContext()
+ await audio.resume();enabled=!enabled;$('sound').textContent=enabled?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',enabled)
+ if(enabled)tone(rows.find(x=>x.site===selected)||rows[0])
+}
+$('rotate').onclick=()=>{orientation=(orientation+1)%4;draw()}
+$('focus').onclick=()=>{quiet=!quiet;$('focus').setAttribute('aria-pressed',quiet);selected=null;draw()}
+async function timeline(){
+ let ids=[...$('storm').options].map(o=>o.value)
+ for(let id of ids){
+ const b=document.createElement('button');b.dataset.id=id;b.onclick=()=>{stop();seek(ids.indexOf(id))};b.title=id;b.innerHTML='<i style="height:10%"></i>';$('history').append(b)
+ }
+ const means=[]
+ for(let id of ids){
+ try{let data=await get('/api/replay?storm='+encodeURIComponent(id)+'&reveal=false')
+ means.push(data.length?data.reduce((a,x)=>a+x.rain,0)/data.length:null)}catch{means.push(null)}
+ }
+ const high=Math.max(1,...means)
+ ;[...$('history').children].forEach((b,i)=>{b.title=ids[i]+' · '+(means[i]==null?'Unavailable':fmt(means[i])+' mm mean rain');b.setAttribute('aria-label',b.title);b.firstChild.style.height=(means[i]==null?0:Math.max(4,means[i]/high*100))+'%'})
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function seek(i){$('storm').selectedIndex=i;$('storm').onchange()}
+$('scrub').oninput=()=>{stop();seek(+$('scrub').value)}
+$('play').onclick=()=>{
+ if(timer)return stop()
+ $('play').textContent='Ⅱ Pause'
+ timer=setInterval(()=>{if(!$('show').disabled)seek(($('storm').selectedIndex+1)%$('storm').length)},2600)
+}
+$('motion').onclick=()=>{motion=!motion;stop();draw()}
+$('pick').onchange=()=>{stop();draw()}
+$('field').onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+ const hit=dots.slice().reverse().find(d=>Math.abs(x-d.x)<d.w&&y>d.top-d.w*.5&&y<d.bottom+d.w*.5)
+ if(hit){stop();selected=hit.site;draw()}
+}
+function field(current){
+ cancelAnimationFrame(raf)
+ const canvas=$('field'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,small=matchMedia('(max-width:840px)').matches,dpr=Math.min(devicePixelRatio,2)
+ if(!w)return
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr)
+ $('motion').textContent=motion?'Motion on':'Motion off'
+ $('pick').lastElementChild.disabled=!open
+ if(!open&&$('pick').value==='depth')$('pick').value='compare'
+ const compare=$('pick').value==='compare',k=compare?'proxy':$('pick').value,depth=k==='depth',num=i=>depth?i.toFixed(1)+' mm':pct(i)
+ const idx=$('storm').selectedIndex
+ ;[...$('history').children].forEach((b,i)=>b.setAttribute('aria-current',i===idx))
+ if(lastTone!==idx+current.site){tone(current);lastTone=idx+current.site}
+ $('duo').innerHTML='<b class="cyan">◆ Reporting '+pct(current.proxy)+'</b><b class="gold">◇ Environment '+pct(current.environment)+'</b>'
+ $('rotate').textContent='↻ '+['North','East','South','West'][orientation]
+ 
+ $('scrub').max=$('storm').length-1;$('scrub').value=idx
+ $('step').textContent=(idx+1)+' / '+$('storm').length
+ $('episode').textContent='Storm '+$('storm').value
+ $('metric').textContent=depth?'Measured depth':'Flood probability'
+ $('explain').textContent=depth?'Orange marks depths at or above 100 mm.':compare?'Solid columns show reporting estimates. Gold outlines mark the environmental baseline.':'Select a column to inspect its estimated probability.'
+ $('readout').textContent=current.site+'  /  '+num(current[k])
+ $('which').textContent=depth?'Simulated replay · depth in mm':'Height scale 0–100% · gaps excluded'
+ const xs=[...new Set(rows.map(r=>r.lon))].sort((a,b)=>a-b),ys=[...new Set(rows.map(r=>r.lat))].sort((a,b)=>b-a)
+ const points=rows.map(r=>{let i=xs.indexOf(r.lon),j=ys.indexOf(r.lat),nx=xs.length,ny=ys.length
+ for(let n=0;n<orientation;n++){[i,j]=[j,nx-1-i];[nx,ny]=[ny,nx]}
+ return {...r,i,j}}).sort((a,b)=>a.i+a.j-b.i-b.j)
+ const dx=Math.min((small?w*.92:w*.61)/(xs.length+ys.length),small?31:58),dy=Math.min(dx*.48,small?9:15),cx=w*(small?.5:.655)-(orientation%2?-1:1)*(xs.length-ys.length)*dx/2,cy=(small?351:296)-(xs.length+ys.length-2)*dy/2
+ const max=depth?Math.max(100,...rows.map(r=>r.depth)):1,scale=small?86:157,start=performance.now(),prev={...heights}
+ function poly(a,c){ctx.beginPath();a.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+ function frame(now){
+ let t=motion?Math.min(1,(now-start)/1050):1
+ let bg=ctx.createRadialGradient(cx,cy,0,cx,cy,w*.65);bg.addColorStop(0,'#123e58');bg.addColorStop(1,'#061423');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
+ const rain=rows.reduce((a,r)=>a+r.rain,0)/rows.length
+ if(motion){
+ ctx.save();ctx.strokeStyle='rgba(145,211,255,.19)';ctx.lineWidth=1
+ ctx.beginPath()
+ for(let i=0;i<Math.min(220,rain*3);i++){
+ let px=(i*193.27)%w,py=(i*51.73+now*(.06+i%7*.014))%h
+ if((small&&py<175)||(!small&&px<w*.35))continue
+ ctx.moveTo(px,py);ctx.lineTo(px-1.6,py+6+i%5)
+ }
+ ctx.stroke();ctx.restore()
+ }
+ dots=[]
+ for(let i=0;i<xs.length;i++)for(let j=0;j<ys.length;j++){
+ let x=cx+(i-j)*dx,y=cy+(i+j)*dy
+ poly([[x-dx+1,y],[x,y-dy+1],[x+dx-1,y],[x,y+dy-1]],'#215069')}
+ for(let r of points){if(quiet&&r.reports)continue;
+ let x=cx+(r.i-r.j)*dx,y=cy+(r.i+r.j)*dy,a=dx*.78,b=dy*.78,v=r[k]/max,u=Math.max(0,Math.min(1,(t-.024*(r.i+r.j))/.68)),z=(prev[r.site]||0)*(1-u)**3+v*(1-(1-u)**3)
+ if(!motion||t===1)z=v
+ heights[r.site]=z
+ let top=y-3-z*scale,hot=depth&&r.depth>=100,sel=r.site===current.site
+ const hue=hot?28:201-31*z
+ poly([[x-a,top],[x,top+b],[x,y+b],[x-a,y]],'hsl('+hue+' 72% '+(26+z*18)+'%)')
+ poly([[x+a,top],[x,top+b],[x,y+b],[x+a,y]],'hsl('+hue+' 74% '+(18+z*13)+'%)')
+ poly([[x-a,top],[x,top-b],[x+a,top],[x,top+b]],sel?'#fff6bd':'hsl('+hue+' 89% '+(48+z*31)+'%)')
+ if(sel){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()}
+ if(compare){
+ const base=y-3-r.environment*scale;ctx.beginPath();ctx.strokeStyle="rgba(255,201,130,.68)";ctx.moveTo(x+a,base);ctx.lineTo(x+a,top);ctx.stroke()
+ ctx.strokeStyle='#ffcb82';ctx.lineWidth=1.4
+ ctx.beginPath();ctx.moveTo(x-a,base);ctx.lineTo(x,base-b);ctx.lineTo(x+a,base);ctx.lineTo(x,base+b);ctx.closePath();ctx.stroke()
+ }
+ 
+ dots.push({site:r.site,x,top,bottom:y,w:a})}
+ const d=dots.find(r=>r.site===current.site)
+ if(d){let x=Math.max(25,Math.min(w-25,d.x)),y=Math.max(32,d.top-23);ctx.fillStyle='#fff6bd';ctx.fillRect(x-20,y-18,40,19);ctx.fillRect(x,y,1,Math.max(0,d.top-y));ctx.fillStyle='#13283f';ctx.font='bold 12px Segoe UI';ctx.textAlign='center';ctx.fillText(current.site,x,y-5)}
+ if(motion&&!document.hidden)raf=requestAnimationFrame(tick)
+ }
+ let last=start;function tick(now){if(now-last>=32){last=now;frame(now)}else raf=requestAnimationFrame(tick)};frame(start)
+}
+window.addEventListener('resize',()=>{if(rows.length&&!$('content').hidden)draw()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(rows.length)draw()})
+function draw(){
+const sort=$('sort').value,order=rank(sort),top=order.slice(0,10),current=rows.find(x=>x.site===selected)||order[0]||rows[0]
+selected=current.site;field(current)
+const hits=k=>rank(k).slice(0,10).filter(x=>x.depth>=100).length,tot=order.filter(x=>open&&x.depth>=100).length
+const stat=(a,b)=>'<div><span>'+a+'</span><b>'+b+'</b></div>'
+$('stats').innerHTML=stat('Observed sites',rows.length)+stat('Zero reports',order.length)+(open?stat('Flooded · zero reports',tot)+stat('Found in top 10',hits(sort)+' / '+tot):stat('Mean rainfall',fmt(rows.reduce((s,r)=>s+r.rain,0)/rows.length)+' mm')+stat('Flood cutoff','100 mm'))
+$('result').hidden=!open
+if(open){const score=k=>hits(k)+' found'+(tot&&order.length>10?' ('+pct(hits(k)/tot)+' recall)':'')
+$('result').textContent='Reporting model: '+score('proxy')+'   ·   Environment only: '+score('environment')+'   ·   Selected ranking missed '+(tot-hits(sort))+' and flagged '+(top.length-hits(sort))+' below cutoff.'}
+const key=$('layer').value
+const value=x=>key==='gap'?x.expected-x.other:key==='unc'?-[x.proxy,1-x.proxy].reduce((s,v)=>s+(v?v*Math.log2(v):0),0):x[key]
+const prob=['proxy','environment'].includes(key),values=rows.map(value),lo=Math.min(0,...values),hi=prob||key==='unc'?1:Math.max(0,...values)
+const label=v=>prob?Math.round(100*v)+'%':key==='unc'?v.toFixed(2):key==='reports'?v:fmt(v)
+$('lo').textContent=label(lo);$('hi').textContent=label(hi)
+$('caption').textContent=({proxy:'Estimated flood probability with reporting data',environment:'Estimated flood probability from terrain and rain',gap:'Expected minus observed non-flood requests',unc:'Reporting model uncertainty in bits',rain:'Accumulated rainfall in millimetres',reports:'Flood requests during this storm',depth:'Revealed maximum depth in millimetres'})[key]
+$('legend').textContent=open?'✓ ≥100 mm · Orange outline = selected':'Orange outline = selected'
+const grid=$('grid');grid.replaceChildren()
+const synthetic=source==='SYNTHETIC'&&rows.every(x=>/^L\d\d$/.test(x.site)&&+x.site.slice(1)<48)
+const tiles=synthetic?Array.from({length:48},(_,i)=>rows.find(x=>x.site==='L'+String(40-8*Math.floor(i/8)+i%8).padStart(2,'0'))):rows.slice().sort((a,b)=>b.lat-a.lat||a.lon-b.lon)
+grid.style.gridTemplateColumns='repeat(8,minmax(0,1fr))'
+for(const x of tiles){
+if(!x){let missing=document.createElement('div');missing.className='empty';missing.textContent='–';missing.title='No eligible measurement window';grid.append(missing);continue}
+let b=document.createElement('button'),v=value(x),t=(v-lo)/(hi-lo||1)
+let colors=[[237,246,251],[140,198,228],[57,126,209],[9,39,92]],j=Math.min(2,Math.floor(3*t)),rgb=colors[j].map((a,k)=>Math.round(a+(colors[j+1][k]-a)*(3*t-j)))
+b.style.backgroundColor='rgb('+rgb.join(',')+')';b.style.color=t>.64?'white':'#081c36'
+b.className='tile'+(x.site===selected?' sel':'');b.id='t'+x.site
+let s=document.createElement('span');s.textContent=x.site;b.append(s,String(label(v)))
+if(open&&x.depth>=100){let mark=document.createElement('i');mark.textContent='✓';b.append(mark)}
+b.title=x.site+' · '+$('caption').textContent+' · '+(prob?pct(v):label(v));b.setAttribute('aria-pressed',x.site===selected);b.onclick=()=>clickSite(x.site,b.id);grid.append(b)}
+$('sites').replaceChildren()
+top.forEach((x,i)=>{let b=document.createElement('button');b.className='line'+(x.site===selected?' sel':'');b.id='r'+x.site;b.innerHTML='<em>'+(i+1)+'</em><strong></strong><span class="track"><i style="left:'+pct(x.environment)+'"></i><b style="left:'+pct(x.proxy)+'"></b></span><span class="blue">'+pct(x.proxy)+'</span><span>'+pct(x.environment)+'</span>';b.children[1].textContent=x.site+(open&&x.depth>=100?' ✓':'');b.onclick=()=>clickSite(x.site,b.id);b.setAttribute('aria-pressed',x.site===selected);$('sites').append(b)})
+$('note').textContent=top.length?'Showing '+top.length+' of '+order.length+' eligible sites.':'No zero-report sites.'
+let x=current,idx=order.indexOf(x)
+$('detail').replaceChildren();let title=document.createElement('b');title.textContent=x.site+'  ·  '+(idx<0?'Reported site':'Rank '+(idx+1)+' of '+order.length)+(open?'  ·  '+fmt(x.depth)+' mm depth':'')
+let p=document.createElement('p');p.textContent=fmt(x.rain)+' mm rain   ·   '+x.reports+' flood requests   ·   '+x.other+' other requests vs '+fmt(x.expected)+' expected'
+let p2=document.createElement('p');p2.textContent='Reporting '+pct(x.proxy)+'   /   Environment '+pct(x.environment)+'   /   Difference '+(x.proxy>=x.environment?'+':'')+fmt(100*(x.proxy-x.environment))+' pp'
+$('detail').append(title,p,p2)
+$('date').textContent=(synthetic?'North up · Hatched sites excluded':'Sites ordered by latitude')+'   /   '+rows[0].start.slice(0,10)+' UTC   /   '+source
+$('prev').disabled=$('storm').selectedIndex===0;$('next').disabled=$('storm').selectedIndex===$('storm').length-1
+}
+$('storm').onchange=()=>{open=false;selected=null;load()}
+for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>{let i=$('storm').selectedIndex+n;if(i>=0&&i<$('storm').length){$('storm').selectedIndex=i;$('storm').onchange()}}
+$('layer').onchange=draw;$('sort').onchange=()=>{selected=null;draw()};$('show').onclick=()=>{stop();open=!open;$('pick').value=open?'depth':'compare';load()}
+$('csv').onclick=()=>{const keys=['site','start','rain','reports','other','expected','proxy','environment',...(open?['depth','y']:[])];let contents=['source,storm,'+keys.join(','),...rows.map(x=>[source,$('storm').value,...keys.map(k=>x[k])].map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(','))].join('\r\n')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([contents],{type:'text/csv'}));a.download=source+'-'+$('storm').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('show').disabled=true
+get('/api/storms').then(d=>{source=d.source;$('notice').textContent=source==='SYNTHETIC'?'Synthetic data · Research only':'Development data · Research only';$('methods').textContent=source==='SYNTHETIC'?'All locations, reports and depths are simulated. Across the bundled 17 development storms, mean Recall@10 was 55.16% for the reporting model and 55.40% for environment only. The paired difference was −0.24 percentage points (95% storm bootstrap interval −4.40 to +4.29). No improvement was established. This is not NYC validation.':'Retrospective development data only. No operational alerts.';d.storms.forEach(s=>$('storm').add(new Option(s,s)));timeline();return load()}).catch(e=>$('error').textContent=e.message)
+</script></body></html>

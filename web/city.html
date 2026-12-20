@@ -1,0 +1,57 @@
+<style>
+body.cinematic{background:#051321;overflow:hidden}body.cinematic>header,body.cinematic>main{display:none}
+#cinema{display:none}body.cinematic #cinema{display:block;position:fixed;inset:0;color:#f2fbff;isolation:isolate;font:14px 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+#city{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:-2}
+#cinema:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#04101ee8,transparent 23%,transparent 62%,#03111cf5 95%),linear-gradient(90deg,#04111ddb,transparent 48%)}
+#cinema button,#backCity{min-height:38px;border:1px solid #afdaef45;background:#0a202dc9;color:white;border-radius:25px;padding:0 16px;font-size:13px;backdrop-filter:blur(12px);transition:.25s}
+#cinema button:hover,#cinema button[aria-pressed=true]{background:#d6f7fa;color:#102337}
+#cinema .mint{background:#a0f8df;color:#06211f;border:0;font-weight:650}
+#cinema .mint:hover{background:white}
+#topCity,#transportCity,#sceneTools,.inlineCity{display:flex;align-items:center;gap:10px}
+#topCity{position:absolute;top:0;left:4%;right:4%;height:84px;border-bottom:1px solid #c8eeff30}
+#topCity b{font-weight:650;font-size:18px;letter-spacing:4px}
+#topCity svg{width:32px}
+#topCity small,#cinema small{color:#c1d9e6;font-size:12px}#topCity small{margin-left:14px}
+#readCity{position:absolute;left:4%;top:18%;width:315px;pointer-events:none;text-shadow:0 2px 12px #03111e}
+#readCity button{pointer-events:auto}
+#cinema .mono{font:12px Consolas,monospace;letter-spacing:1.25px;color:#99f3df}
+#cinema h1{font:normal clamp(44px,5.1vw,85px)/.98 Georgia;letter-spacing:-.05em;margin:15px 0 18px}
+#cinema p{color:#d2e3ee;line-height:1.55;margin:12px 0 18px;max-width:265px}
+#cinema #evidence{font-size:16px;font-weight:600;color:#fff}
+#bottomCity{position:absolute;bottom:4%;left:4%;right:4%}
+#sceneTools{justify-content:space-between;margin-bottom:20px}
+#transportCity{border-top:1px solid #c8eeff40;padding-top:18px;gap:16px}
+#cityBars{display:flex;align-items:end;gap:5px;flex:1;height:44px}
+#cinema #cityBars button{flex:1;background:none;border:none;padding:0;min-width:0;position:relative;backdrop-filter:none;height:44px}
+#cityBars i{position:absolute;bottom:0;left:0;width:100%;background:#92b4cb72;border-radius:2px}
+#cityBars button[aria-current=true] i{background:#97f5db;box-shadow:0 0 15px #84ffe22b}
+#cityBars button:hover i{background:#fff}
+#cinema #pin{position:absolute;transform:translate(-50%,-115%);border:1px solid #91f9e2ab;border-radius:5px;background:#061928df;white-space:nowrap;padding:7px 10px;font:13px Consolas,monospace;pointer-events:none}
+#cinema #pin:after{content:'';position:absolute;left:50%;top:100%;height:22px;border-left:1px solid #a2f9e0}
+#cinema #clockCity{font:15px Consolas,monospace}
+#backCity{position:fixed;right:15px;bottom:15px;z-index:9}
+body.cinematic #backCity{display:none}
+#cinema #helpCity{position:absolute;right:4%;top:105px;text-align:right}
+#cinema #helpCity b{display:block;font-weight:500;margin-bottom:5px}
+@media(max-width:760px){
+#topCity{height:62px;gap:5px}#topCity b{font-size:14px;letter-spacing:1.5px}#topCity svg{width:23px}#topCity small,#sceneTools>small,#transportCity>small,#helpCity{display:none}
+#cinema button{padding:0 10px;font-size:12px;min-height:34px}
+#readCity{top:78px;width:95%}#cinema h1{font-size:39px;margin:8px 0}#cinema h1 br{display:none}#cinema p{margin:6px 0 10px;font-size:12px;max-width:280px}
+#cinema #evidence{font-size:13px}
+#transportCity{gap:7px;padding-top:10px}#sceneTools{gap:6px;margin-bottom:10px;flex-wrap:wrap}
+#bottomCity{bottom:14px}#cityBars{gap:2px}#cinema #clockCity{font-size:12px}
+#cinema #pin{font-size:11px}#cinema #sceneTools .inlineCity{gap:5px}
+#cinema #sceneTools small{font-size:11px}
+}
+@media(max-height:620px){#readCity{top:68px}#cinema h1{font-size:32px}#topCity{height:55px}#cinema p,#helpCity{display:none}#sceneTools{margin-bottom:5px}#bottomCity{bottom:7px}}
+</style>
+<button id="backCity">City view ↗</button>
+<div id="cinema">
+<canvas id="city" aria-label="Drag to orbit the fictional city. Select a lit beacon or use Next site."></canvas>
+<div id="pin"></div>
+<div id="topCity"><svg viewBox="0 0 36 36" fill="none" stroke="#9df7df" stroke-width="2.8"><path d="M1 12 Q9 4 18 9 T35 6 M1 20 Q9 12 18 17 T35 14 M1 28 Q9 20 18 25 T35 22"/></svg><b>SILENCE</b><small>Flood observation lab</small><div style="flex:1"></div><button id="audioCity">Sound off</button><button id="researchCity">Research ↗</button></div>
+<div id="readCity"><div class="mono" id="labelCity">SYNTHETIC REPLAY</div><h1>Silent <br>waters</h1><div id="evidence"></div><p id="story"></p><div class="inlineCity"><button class="mint" id="revealCity">Reveal depths</button><button id="nextSite">Next site →</button></div></div>
+<div id="helpCity"><b>Drag to orbit · Scroll to zoom</b><small>Illustrative city · No simulated water flow</small></div>
+<div id="bottomCity"><div id="sceneTools"><div class="inlineCity"><button id="modelCity">Reporting</button><button id="envCity">Environment</button><button id="homeCity">Reset</button></div><small id="legendCity"></small><button id="stillCity">Motion on</button></div>
+<div id="transportCity"><button id="playCity">▶ Play</button><span id="clockCity"></span><div id="cityBars"></div><small>Mean rainfall · separate storms</small></div></div>
+</div>

@@ -1,0 +1,10 @@
+descriptor,complaint_type_seen,set,reviewed,notes
+Street Flooding (SJ),Sewer,street,no,Legacy DEP code. Primary signal.
+Flooding on Street,Sewer Maintenance,street,no,New taxonomy. Often a duplicate of an SJ request (same coordinates, minutes apart); de-duplicated in lab.ingest.
+Highway Flooding (SH),Sewer,street,no,Legacy code. Rare.
+Flooding on Highway,Sewer Maintenance,street,no,New taxonomy for SH.
+Catch Basin Clogged/Flooding (Use Comments) (SC),Sewer,broad,no,Mixes clogging with flooding. Sensitivity set only.
+Catch Basin Clogged,Sewer Maintenance,broad,no,New taxonomy for SC. Sensitivity set only.
+Sewer Backup (Use Comments) (SA),Sewer,excluded,no,Usually indoor backup not street flooding.
+Backup,Sewer Maintenance,excluded,no,New taxonomy for SA.
+Excessive Water In Basement (WEFB),Water System,excluded,no,Indoor.

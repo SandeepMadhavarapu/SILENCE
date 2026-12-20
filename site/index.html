@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floods nobody reported: NYC street floods vs 311</title>
+<meta name="description" content="Of 209 floods that New York street sensors measured in 59 storms, 76 had no 311 report within 500 m. A replay of real storms with radar rainfall, 311 reports and FloodNet sensor depths.">
+<meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1f2a" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="Research data story on unreported street flooding in New York City, 2021 to 2026. Light hydrology-report page: a storm replays hour by hour as NOAA radar rainfall sweeps a white city map and 311 street-flooding reports appear, then red depth spikes rise where FloodNet sensors measured floods nobody reported. Three-step stepper (watch, reveal, rank), reporting-distance control, five-year storm bar chart, single-street depth chart for Woodhull Ave, findings table with 95% intervals, limits and methods. Spike map, radar loop, research findings table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* Tokens. Palette from the subject: NWS-style radar blues on a white city, one signal red for silent floods. */
+:root{
+  color-scheme:light dark;
+  --paper:#eef2f3; --sheet:#ffffff; --sea:#d6e3ea; --coast:#74888f; --ring:#74888f; --line:#c8d4d9;
+  --ink:#12232d; --ink-2:#344b57; --ink-3:#51656f; --on-ink:#ffffff;
+  --silent:#c42a19; --silent-text:#8e1b0e; --heard:#1f5f9e; --bar-heard:#86b2dc; --radar:#3f86c6;
+  --tint:#e2edf6; --spark-wet:#e6f0f7;
+  --radar-lo:150,214,240; --radar-hi:24,60,150;
+  --band:#0f3550; --band-ink:#f1f7fa; --band-ink-2:#bcd3df; --band-grid:#2a5a7a; --band-silent:#ff7a66; --band-rain:#6cc5ee;
+  --s1:#2a78bf; --s2:#c42a19; --s3:#12232d;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:72px;--sp-9:112px;
+  --r-1:4px;--r-2:8px;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0f1f2a; --sheet:#183444; --sea:#0b1821; --coast:#6f8b97; --ring:#7f99a5; --line:#2b4757;
+  --ink:#eaf2f5; --ink-2:#b8c8d0; --ink-3:#93a8b2; --on-ink:#0f1f2a;
+  --silent:#ff6b57; --silent-text:#ffb8ad; --heard:#79b8f0; --bar-heard:#3d76ab; --radar:#5aa9e6;
+  --tint:#132b3a; --spark-wet:#173445;
+  --radar-lo:46,112,160; --radar-hi:165,232,255;
+  --band:#0a2a40; --band-grid:#24506e;
+  --s1:#5aa9e6; --s2:#ff6b57; --s3:#eaf2f5;
+}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:var(--heard);text-underline-offset:3px}
+.num{font-family:var(--cond);font-variant-numeric:tabular-nums;font-weight:700}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(3vw,16px,env(safe-area-inset-left)) max(3vw,16px,env(safe-area-inset-right))}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--on-ink);padding:10px 14px;border-radius:var(--r-1);z-index:10}
+.skip:focus{top:12px}
+h2{font-family:var(--cond);font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:.98;letter-spacing:-.005em;margin:0;text-wrap:balance;max-width:22ch}
+.lead{color:var(--ink-2);margin:var(--sp-4) 0 0;max-width:62ch;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#replay">Skip to the storm replay</a>
+
+<style>
+.top{padding-block:clamp(20px,2.4vw,36px) var(--sp-5)}
+.top h1{font-family:var(--cond);font-weight:700;font-size:clamp(54px,7.4vw,104px);line-height:.9;letter-spacing:-.012em;margin:0;text-wrap:balance}
+.top h1 .q{color:var(--silent)}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-7);margin-top:var(--sp-5);align-items:end}
+.intro .lead{margin:0;font-size:clamp(19px,1.7vw,23px);line-height:1.4;color:var(--ink)}
+.intro .lead b{font-weight:700}
+.by{margin:0;color:var(--ink-2);font-size:15px;max-width:44ch}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="wrap top">
+  <h1>Floods nobody reported</h1>
+  <div class="intro">
+    <p class="lead">Of <b class="num" style="color:var(--heard)">209</b> floods that New York street sensors measured in 59 storms, <b class="num" style="color:var(--silent)">76</b> had no 311 report within 500&nbsp;m.</p>
+    <p class="by">A replay of real storms, 2021 to 2026, built from NOAA radar, NYC 311 and FloodNet sensor data. Sandeep Madhavarapu, Computer Science, George Mason University.</p>
+  </div>
+</header>
+
+<style>
+.inst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--sp-6);align-items:start;scroll-margin-top:16px}
+@media(max-width:1000px){.inst{grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}}
+.mapcard{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-2);overflow:hidden}
+#view{position:relative;height:clamp(430px,calc(100svh - 450px),720px);background:var(--sea)}
+@media(max-width:1000px){#view{height:auto;aspect-ratio:1/1}}
+@media(max-height:520px) and (orientation:landscape){#view{aspect-ratio:auto;height:82svh}}
+#view canvas,#view svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tip{position:absolute;pointer-events:none;background:var(--sheet);border:1px solid var(--coast);border-radius:var(--r-1);padding:8px 10px;font-size:14px;line-height:1.4;max-width:260px;opacity:0;transition:opacity .15s ease-out;z-index:3}
+#hint{position:absolute;left:12px;top:12px;font-size:14px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-1);padding:6px 10px;pointer-events:none;opacity:0;transition:opacity .3s ease-out}
+.spk{transform-box:fill-box;transform-origin:50% 100%}.ring{transform-box:fill-box;transform-origin:center}
+.strip{padding:var(--sp-2) var(--sp-4) var(--sp-3);border-top:1px solid var(--line)}
+.now{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--sp-3)}
+.now .rn{align-self:baseline}
+.now .t{font-size:clamp(36px,4vw,48px);line-height:1}
+.now .d{color:var(--ink-2);font-size:15px}
+.now .rn{margin-left:auto;font-size:15px;color:var(--ink-2)}.now .rn b{font-size:26px;color:var(--ink);margin-right:4px}
+#spark{display:block;width:100%;height:64px;margin-top:var(--sp-2);cursor:pointer;touch-action:none}
+#playb{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--s1);color:var(--on-ink);cursor:pointer;display:grid;place-items:center;transition:background-color .15s ease-out}
+#playb:hover{filter:brightness(1.12)}
+#playb svg{width:18px;height:18px}
+input[type=range]{display:block;width:100%;accent-color:var(--s1);height:44px;margin:0}
+.legendrow{margin-top:2px;display:flex;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.legendrow i{display:inline-block;width:14px;height:9px;margin-right:6px}
+</style>
+<style>
+.panel{display:flex;flex-direction:column;gap:var(--sp-5)}
+@media(min-width:640px) and (max-width:1000px){
+  .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-5) var(--sp-6);align-items:start}
+  .panel .pick,.panel .meta{grid-column:1/-1}
+  .panel .meta{margin:calc(-1 * var(--sp-3)) 0 0}
+}
+@media(max-width:639px){
+  .panel{gap:var(--sp-4)}
+  .meta{margin:calc(-1 * var(--sp-2)) 0 0}
+  .panel .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .panel .steps button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:80px;padding:8px 4px;gap:6px}
+  .panel .steps button[aria-pressed=true]{padding:7px 3px}
+  .panel .steps button::before{grid-row:auto}
+  .steps small,.steps b .lg{display:none}.steps b .sm{display:inline}
+  .read{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sp-4)}
+  .read div{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:2px;padding-block:8px}
+  .read dt{font-size:14px}
+  .now .t{font-size:34px}
+  .now .rn{margin-left:0;flex-basis:100%}
+}
+.pick{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:var(--sp-2)}
+.pick button,.pick select{height:44px;border-radius:var(--r-1);border:1px solid var(--coast);background:var(--sheet);font-size:16px;cursor:pointer;transition:border-color .15s ease-out}
+.pick button:hover,.pick select:hover{border-color:var(--ink)}
+.pick select{padding:0 10px;font-weight:600}
+.meta{color:var(--ink-2);font-size:14px;margin:calc(-1 * var(--sp-4)) 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2);counter-reset:st}
+.steps button{width:100%;min-height:60px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px var(--sp-3);align-items:center;text-align:left;padding:10px 12px;border-radius:var(--r-1);border:1px solid var(--coast);background:var(--sheet);cursor:pointer;counter-increment:st;transition:border-color .15s ease-out}
+.steps button::before{content:counter(st);grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink-3);display:grid;place-items:center;font-family:var(--cond);font-weight:700;font-size:17px;color:var(--ink-2)}
+.steps button:hover{border-color:var(--ink-3)}
+.steps b{font-weight:700;font-size:16px;line-height:1.25}
+.steps small{color:var(--ink-2);font-size:14px;line-height:1.3;text-wrap:pretty}
+.steps li:nth-child(1){--acc:var(--s1)}.steps li:nth-child(2){--acc:var(--s2)}.steps li:nth-child(3){--acc:var(--s3)}
+.steps button::before{border-color:var(--acc);color:var(--acc)}
+.steps button[aria-pressed=true]{border:2px solid var(--acc);padding:9px 11px;background:color-mix(in oklab,var(--acc) 8%,var(--sheet))}
+.steps button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc);color:var(--on-ink)}
+.steps .sm{display:none}
+.read{margin:0;display:grid}
+.read div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-4);padding-block:6px;border-bottom:1px solid var(--line)}
+.read dt{color:var(--ink-2);font-size:15px;line-height:1.3}
+.read dd{margin:0;font-size:34px;line-height:1.05}
+.read .si dd{color:var(--silent)}.read .si dt{color:var(--ink)}
+.read .fl dd{color:var(--heard)}
+.rad>span{display:block;font-size:14px;color:var(--ink-2);margin-bottom:6px}
+.rad div{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--coast);border-radius:var(--r-1);overflow:hidden;background:var(--sheet)}
+.rad button{min-height:44px;border:0;background:transparent;cursor:pointer;font-size:15px;transition:background-color .15s ease-out}
+.rad button:hover{background:var(--paper)}
+.rad button+button{border-left:1px solid var(--coast)}
+.rad button[aria-pressed=true]{background:var(--silent);color:var(--on-ink);font-weight:600}
+.say{margin:0;font-size:16px;min-height:5.2em;text-wrap:pretty}
+.key{list-style:none;padding:0;margin:0;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.key i.sq{border-radius:0;width:6px;height:14px;vertical-align:-2px;margin-inline:3px 11px}
+#snd{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--coast);background:var(--sheet);cursor:pointer;transition:border-color .15s ease-out}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#snd:hover{border-color:var(--ink)}
+#snd svg{width:20px;height:20px}
+#snd[aria-pressed=true]{border:2px solid var(--s1);color:var(--s1)}
+</style>
+<main id="main">
+<section class="wrap inst" id="replay" aria-label="Storm replay">
+<div class="mapcard">
+  <div id="view">
+    <canvas id="radar" aria-hidden="true"></canvas>
+    <svg id="map" role="img" aria-label="Map of New York City showing radar rainfall, 311 street-flooding reports and FloodNet sensors for the selected storm"></svg>
+    <div id="hint" aria-hidden="true"></div>
+    <div id="tip" aria-hidden="true"></div>
+  </div>
+  <div class="strip">
+    <div class="now"><button id="playb" aria-label="Play storm"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="pi" d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button><button id="snd" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path id="sw" d="M13 7.5c1.2 1.4 1.2 3.6 0 5M15.5 5.5c2.3 2.6 2.3 6.4 0 9" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/></svg><span id="snd-t" class="vh">Rain sound off</span></button><span class="t num" id="clk">--:--</span><span class="d" id="day"></span><span class="rn"><b class="num" id="rnow">0</b>mm/h, heaviest rain now</span></div>
+    <svg id="spark" aria-label="Timeline of hourly rainfall and 311 reports. Select a point to jump there."></svg>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Storm time">
+    <div class="legendrow"><span><i style="background:var(--radar);opacity:.7"></i>Heaviest radar rainfall each hour</span><span><i style="background:var(--ink)"></i>311 street-flooding reports each hour</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="pick">
+    <button id="prev" aria-label="Previous storm"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <select id="storm" aria-label="Storm"></select>
+    <button id="next" aria-label="Next storm"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <p class="meta" id="meta"></p>
+  <ol class="steps" aria-label="Replay steps">
+    <li><button data-s="1" aria-pressed="true"><b><span class="sm">Watch</span><span class="lg">Watch the storm</span></b><small>Radar rain and 311 reports, as the city saw it</small></button></li>
+    <li><button data-s="2" aria-pressed="false"><b><span class="sm">Reveal</span><span class="lg">Reveal sensor readings</span></b><small>Spikes show the water depth each sensor measured</small></button></li>
+    <li><button data-s="3" aria-pressed="false"><b><span class="sm">Rank</span><span class="lg">Rank sensors to inspect</span></b><small>A model's top 10 quiet sensors, chosen without 311</small></button></li>
+  </ol>
+  <dl class="read">
+    <div><dt>311 street-flooding reports</dt><dd class="num" id="f-rep">0</dd></div>
+    <div class="fl"><dt>Floods measured, 4 in or more</dt><dd class="num" id="f-fl">?</dd></div>
+    <div class="si"><dt id="si-l">Silent: no report within 500 m</dt><dd class="num" id="f-si">?</dd></div>
+    <div><dt>Silent floods in the model's top 10</dt><dd class="num" id="f-top">?</dd></div>
+  </dl>
+  <div class="rad" role="group" aria-label="Distance that counts as reported">
+    <span>A flood counts as reported if a 311 report was filed within</span>
+    <div><button data-r="250" aria-pressed="false">250 m</button><button data-r="500" aria-pressed="true">500 m</button><button data-r="1000" aria-pressed="false">1 km</button></div>
+  </div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <ul class="key" id="key"></ul>
+</div>
+</section>
+
+<style>
+.sec{padding-block:var(--sp-9) 0}
+.sec .lead{margin-bottom:var(--sp-6)}
+#ov{display:flex;align-items:flex-end;gap:clamp(1px,.28vw,4px);height:200px;border-bottom:1.5px solid var(--ink)}
+#ov button{flex:1 1 0;min-width:0;height:100%;border:0;padding:0;background:transparent;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:opacity .15s ease-out}
+#ov button:disabled{cursor:default}
+#ov:hover button:not(:hover):not(:disabled){opacity:.55}
+#ov i{display:block;width:100%}
+#ov .s{background:var(--silent)}#ov .f{background:var(--bar-heard)}#ov .z{background:var(--line);height:3px}
+#ov button[aria-current=true]{outline:2px solid var(--ink);outline-offset:3px}
+.ovx{position:relative;height:22px;margin-top:6px;font-size:14px;color:var(--ink-2)}
+.ovx span{position:absolute;top:0;padding-left:5px;border-left:1px solid var(--coast);line-height:1.1}
+.ovkey{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-4);font-size:14px;color:var(--ink-2)}
+.ovkey i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="wrap sec" id="five">
+  <h2>Silent floods in 22 of the 27 storms that flooded</h2>
+  <p class="lead">One bar per storm with at least 15&nbsp;mm of rain in an hour, 2021 to 2026. Height counts measured floods; red ones had no 311 report within 500&nbsp;m. Bars grow as FloodNet adds sensors. Select a bar to replay it.</p>
+  <div id="ov" role="group" aria-label="Storms, 2021 to 2026"></div>
+  <div class="ovx" id="ovx" aria-hidden="true"></div>
+  <div class="ovkey"><span><i style="background:var(--silent)"></i>Silent flood</span><span><i style="background:var(--bar-heard)"></i>Flood with a report within 500 m</span><span id="ovmax"></span></div>
+</section>
+
+<style>
+.band{background:var(--band);color:var(--band-ink);margin-top:var(--sp-9)}
+.band .lead{color:var(--band-ink-2)}
+.band .sec{padding-block:var(--sp-8)}
+.case-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2) var(--sp-6);align-items:end}
+.case-head .big{font-family:var(--cond);font-weight:700;font-size:clamp(96px,15vw,220px);line-height:.78;color:var(--band-silent);letter-spacing:-.02em}
+.case-head .big small{font-size:.32em;letter-spacing:0;margin-left:.08em}
+.case-head h2{max-width:18ch}
+@media(max-width:700px){.case-head{grid-template-columns:minmax(0,1fr)}}
+#case{display:block;width:100%;height:auto;margin-top:var(--sp-6)}
+</style>
+<div class="band">
+<section class="wrap sec" id="one">
+  <div class="case-head">
+    <div class="big" aria-hidden="true">19.2<small>in</small></div>
+    <h2 id="case-h">Water on Woodhull Avenue. No report within 500&nbsp;m.</h2>
+  </div>
+  <p class="lead" id="case-l"></p>
+  <svg id="case" role="img" aria-label="Water depth at Woodhull Ave and 193rd St, Queens, on Oct 30, 2025, with hourly radar rainfall and the distance of each nearby 311 report"></svg>
+</section>
+</div>
+
+<style>
+.find{width:100%;border-collapse:collapse;margin-top:var(--sp-6);font-size:16px}
+.find th,.find td{text-align:left;vertical-align:baseline;padding:14px var(--sp-4) 14px 0;border-bottom:1px solid var(--line)}
+.find thead th{font-size:14px;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink);padding-block:8px}
+.find tbody th{font-weight:400;max-width:42ch}
+.find td.res{font-family:var(--cond);font-weight:700;font-size:30px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.find td.ci,.find td.n{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.find tr.key-row td.res{color:var(--silent)}
+.find tr.radar-row td.res{color:var(--heard)}
+.find caption{caption-side:bottom;text-align:left;color:var(--ink-2);font-size:14px;padding-top:var(--sp-3);max-width:80ch}
+@media(max-width:760px){
+  .find thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .find tr{display:grid;grid-template-columns:auto 1fr;gap:4px var(--sp-4);padding-block:14px;border-bottom:1px solid var(--line)}
+  .find th,.find td{border:0;padding:0}
+  .find tbody th{grid-column:1/-1}
+  .find td.res{grid-row:2}
+  .find td.ci{grid-row:2;align-self:end}
+  .find td.n{grid-column:1/-1;font-size:14px}
+  .find td.ci::before{content:"95% interval "}
+  .find td.na{display:none}
+}
+.tinted{background:var(--tint);padding-bottom:var(--sp-9)}
+.tinted .sec{padding-top:var(--sp-9)}
+.find tbody th,.find td{border-color:color-mix(in oklab,var(--ink) 16%,var(--tint))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-7) var(--sp-8)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.two p{margin:var(--sp-4) 0 0;color:var(--ink-2);max-width:60ch}
+.defs{margin:var(--sp-5) 0 0;display:grid;gap:var(--sp-4)}
+.defs dt{font-weight:700}
+.defs dd{margin:2px 0 0;color:var(--ink-2);font-size:15px;max-width:62ch}
+footer{padding-block:var(--sp-9) var(--sp-8)}
+footer .sig{font-family:var(--cond);font-weight:700;font-size:clamp(28px,3vw,38px);line-height:1.05;margin:0}
+footer p{margin:var(--sp-2) 0 0;color:var(--ink-2)}
+</style>
+<div class="tinted"><section class="wrap sec" id="findings">
+  <h2>Radar finds silent floods; 311 counts add little</h2>
+  <p class="lead">Results on 59 development storms. A model ranks the sensors with no nearby report in each storm, using radar rain and each sensor's flood history, and is scored on storms it never saw.</p>
+  <table class="find">
+    <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">95% interval</th><th scope="col">Based on</th></tr></thead>
+    <tbody>
+      <tr class="key-row"><th scope="row">Measured floods with no 311 report within 500 m</th><td class="res">36%</td><td class="ci">29 to 51%</td><td class="n">209 floods, 59 storms</td></tr>
+      <tr class="radar-row"><th scope="row">Silent floods in the model's top 10, radar rain (rain gauges: 49%, random order: 25%)</th><td class="res">58%</td><td class="ci na"><span aria-label="not computed">&ndash;</span></td><td class="n">19 scored storms</td></tr>
+      <tr><th scope="row">Gain from radar over rain gauges</th><td class="res">+9.5 pts</td><td class="ci">&minus;7.6 to +25.5</td><td class="n">19 scored storms</td></tr>
+      <tr class="radar-row"><th scope="row">Same gain, wider sample: storms of 5 mm/h or more, floods of 2 in or more</th><td class="res">+9.9 pts</td><td class="ci">+1.5 to +19.4</td><td class="n">52 scored of 216 storms</td></tr>
+      <tr><th scope="row">Gain from adding nearby 311 counts to the model</th><td class="res">+1.6 pts</td><td class="ci">&minus;1.4 to +5.7</td><td class="n">19 scored storms</td></tr>
+      <tr><th scope="row">Median depth, silent vs reported floods</th><td class="res">5.7 / 10.0 in</td><td class="ci na"><span aria-label="not computed">&ndash;</span></td><td class="n">209 floods</td></tr>
+    </tbody>
+    <caption>Top 10 share is Recall@10: the share of silent floods among the ten quiet sensors ranked first in each storm, scored leave-one-storm-out. Intervals resample whole storms. The wider-sample row is a robustness check added after the primary results were seen (Amendment A1), not a confirmatory test.</caption>
+  </table>
+</section></div>
+
+<section class="wrap sec two" id="limits">
+  <div>
+    <h2>What it can't say yet</h2>
+    <p>For 31% of sensor-storms the status is unknown: the sensor sent too few readings, or its readings disagree with the flood record. Three of four pre-declared feasibility gates are not met at the primary threshold. Storms from Aug 7, 2026 on stay sealed for the confirmatory test.</p>
+  </div>
+  <div>
+    <h2>How a flood counts as silent</h2>
+    <dl class="defs">
+      <dt>Storm</dt><dd>At least 15 mm of rain in one hour at a NYC airport or Central Park gauge; spells 12 h apart are separate storms.</dd>
+      <dt>Flood</dt><dd>A FloodNet sensor reading 4 in or more, from the storm's start to 6 h after its end.</dd>
+      <dt>Silent</dt><dd>No street-flooding 311 report within 500 m, from the storm's start to 24 h after its end, after removing requests published twice.</dd>
+      <dt>Dry</dt><dd>At least 90% of the sensor's 10-minute readings arrived and none reached 4 in.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="sig">Sandeep Madhavarapu</p>
+  <p>Computer Science, George Mason University. <a href="mailto:smadhav2@gmu.edu" style="display:inline-block;padding-block:11px">smadhav2@gmu.edu</a></p>
+  <p>Code, data pipeline and tests: <a href="https://github.com/SandeepMadhavarapu/SILENCE" style="display:inline-block;padding-block:11px">github.com/SandeepMadhavarapu/SILENCE</a></p>
+  <p style="font-size:14px;max-width:84ch;margin-top:var(--sp-5)">Data: FloodNet NYC events and deployments (NYC Open Data), FloodNet readings via the public FieldKit API, NYC 311 service requests, NOAA MRMS radar rainfall (1 km, hourly), Iowa Environmental Mesonet gauges. The replay shows the 27 development storms in which sensors measured a flood; spike height is measured peak depth; playback compresses the storm and the next 24 hours into about 18 seconds. FloodNet data courtesy of FloodNet (New York University and The City University of New York).</p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BOX = {w:-74.26, e:-73.69, s:40.49, n:40.92};
+const K = Math.cos(40.7 * Math.PI / 180);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PLAY_MS = 18000;
+const C = {};
+function readC() {
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue('--' + n).trim();
+  Object.assign(C, {sheet: v('sheet'), coast: v('coast'), ring: v('ring'), ink: v('ink'), ink2: v('ink-2'), ink3: v('ink-3'), line: v('line'),
+    silent: v('silent'), silentText: v('silent-text'), heard: v('heard'), radar: v('radar'), wet: v('spark-wet'),
+    lo: v('radar-lo').split(',').map(Number), hi: v('radar-hi').split(',').map(Number),
+    b: {ink: v('band-ink'), ink2: v('band-ink-2'), grid: v('band-grid'), silent: v('band-silent'), rain: v('band-rain'), bg: v('band')}});
+}
+readC();
+const view = $('view'), svg = $('map'), cvR = $('radar'), tip = $('tip'), spark = $('spark');
+let base = null, mo = null, i = 0, step = 1, T = 0, playing = false, last = 0, P = null, landPath = null;
+let frames = [], audio = null, autoRevealed = false, hourly = null, gen = 0;
+
+function km(a, b) { const dy = (a[0] - b[0]) * 111.2, dx = (a[1] - b[1]) * 111.2 * K; return Math.hypot(dx, dy); }
+
+function fit() {
+  const r = view.getBoundingClientRect(), W = r.width, H = r.height;
+  const gw = (BOX.e - BOX.w) * K, gh = BOX.n - BOX.s;
+  const s = Math.min(W / gw, H / gh) * (W < 600 ? 0.98 : 0.92);
+  const ox = (W - gw * s) / 2, oy = (H - gh * s) / 2 + H * 0.03;
+  P = {W, H, s, x: lon => ox + (lon - BOX.w) * K * s, y: lat => oy + (BOX.n - lat) * s};
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  cvR.width = W * dpr; cvR.height = H * dpr; cvR.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  landPath = new Path2D();
+  for (const ring of base.boroughs) ring.forEach((p, k) => landPath[k ? 'lineTo' : 'moveTo'](P.x(p[0]), P.y(p[1])));
+}
+
+// Radar ramp for a white map: pale sky blue at 1 mm/h to deep navy at 30+ mm/h, as on weather-service maps.
+function decode(st) {
+  const m = mo.meta;
+  frames = st.frames.map(b64 => {
+    const bin = atob(b64), img = new ImageData(m.cols, m.rows); let peak = 0;
+    for (let k = 0; k < bin.length; k++) {
+      const v = bin.charCodeAt(k) * m.scale, a = Math.pow(Math.min(1, Math.max(0, v - 1) / 30), 0.7), o = k * 4;
+      if (v > peak) peak = v;
+      img.data[o] = C.lo[0] + (C.hi[0] - C.lo[0]) * a; img.data[o + 1] = C.lo[1] + (C.hi[1] - C.lo[1]) * a; img.data[o + 2] = C.lo[2] + (C.hi[2] - C.lo[2]) * a;
+      img.data[o + 3] = v < 1 ? 0 : Math.round(110 + 140 * a);
+    }
+    const c = document.createElement('canvas'); c.width = m.cols; c.height = m.rows; c.getContext('2d').putImageData(img, 0, 0);
+    return {c, peak};
+  });
+}
+
+const span = () => mo.storms[base.storms[i].id].rainMin + 24 * 60;
+
+function drawRadar() {
+  const g = cvR.getContext('2d'), m = mo.meta, st = mo.storms[base.storms[i].id];
+  g.clearRect(0, 0, P.W, P.H);
+  g.fillStyle = C.sheet; g.fill(landPath);
+  const f = T / 60, k = Math.floor(f), a = f - k;
+  if (T < st.rainMin && frames.length) {
+    const x0 = P.x(m.lon0 - m.step / 2), y0 = P.y(m.lat0 + m.step / 2), w = m.cols * m.step * K * P.s, h = m.rows * m.step * P.s;
+    g.save(); g.clip(landPath); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.globalAlpha = 1 - a; g.drawImage(frames[Math.min(k, frames.length - 1)].c, x0, y0, w, h);
+    if (k + 1 < frames.length) { g.globalAlpha = a; g.drawImage(frames[k + 1].c, x0, y0, w, h); }
+    g.restore(); g.globalAlpha = 1;
+  }
+  g.strokeStyle = C.coast; g.lineWidth = 1; g.stroke(landPath);
+}
+
+function rainNow() {
+  const st = mo.storms[base.storms[i].id];
+  if (T >= st.rainMin || !frames.length) return 0;
+  return frames[Math.min(Math.floor(T / 60), frames.length - 1)].peak;
+}
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function build() {
+  const S = base.storms[i], st = mo.storms[S.id];
+  gen++;
+  svg.innerHTML = `<g id="reps" fill="${C.ink}"></g><g id="links"></g><g id="sens"></g><g id="spikes"></g><g id="labels"></g><g id="ranks"></g>`;
+  const R = $('reps'), G = $('sens');
+  S.reports.forEach((r, k) => el('circle', {class: 'rp', 'data-t': st.repT[k], cx: P.x(r[1]).toFixed(1), cy: P.y(r[0]).toFixed(1), r: 2.2, opacity: 0}, R));
+  S.sensors.forEach((s, k) => {
+    const g = el('g', {class: 'sn', 'data-k': k, transform: `translate(${P.x(s[1]).toFixed(1)} ${P.y(s[0]).toFixed(1)})`}, G);
+    el('circle', {class: 'halo', r: 0, fill: 'none', stroke: C.silent, 'stroke-width': 1.5, opacity: 0}, g);
+    el('circle', {class: 'dot', r: 3.4, fill: C.sheet, stroke: C.ring, 'stroke-width': 1.2}, g);
+  });
+  paintReports(true); paintSensors(true);
+}
+
+const repOpacity = () => step >= 2 ? '.28' : '.75';
+function paintReports(force) {
+  let n = 0, fresh = 0;
+  svg.querySelectorAll('.rp').forEach(e => {
+    const on = +e.dataset.t <= T; if (on) n++;
+    if (on !== (e.getAttribute('opacity') !== '0')) {
+      e.setAttribute('opacity', on ? repOpacity() : '0');
+      if (on && !force && !REDUCE) { fresh++; e.animate([{r: 8, opacity: 1}, {r: 2.2, opacity: .75}], {duration: 500, easing: 'ease-out'}); }
+    }
+  });
+  $('f-rep').textContent = n.toLocaleString('en-US');
+  if (fresh && audio) audio.tick(Math.min(fresh, 4));
+}
+
+function spikeH(inches) { return Math.min(P.H * 0.22, 8 + inches * P.H * 0.0095); }
+
+function paintSensors(instant) {
+  const S = base.storms[i], st = mo.storms[S.id];
+  const sp = $('spikes'), lk = $('links'), lb = $('labels');
+  sp.innerHTML = ''; lk.innerHTML = ''; lb.innerHTML = ''; placed = []; const my = ++gen;
+  svg.querySelectorAll('.rp').forEach(e => { if (e.getAttribute('opacity') !== '0') e.setAttribute('opacity', repOpacity()); });
+  const wet = S.sensors.map((s, k) => k).filter(k => kindOf(S.sensors[k]) === 'silent' || kindOf(S.sensors[k]) === 'reported')
+    .sort((a, b) => (st.onset[a] - st.onset[b]) || (a - b));
+  const pos = new Map(wet.map((k, n) => [k, n]));
+  const gap = Math.min(110, 3000 / Math.max(wet.length, 1));
+  const deepest = wet.filter(k => kindOf(S.sensors[k]) === 'silent').sort((a, b) => S.sensors[b][4] - S.sensors[a][4]).slice(0, 3);
+  svg.querySelectorAll('.sn').forEach(g => {
+    const k = +g.dataset.k, s = S.sensors[k], dot = g.querySelector('.dot');
+    dot.removeAttribute('stroke-dasharray');
+    if (step === 1) { dot.setAttribute('fill', C.sheet); dot.setAttribute('stroke', C.ring); dot.setAttribute('r', 3.4); return; }
+    const kind = kindOf(s), solid = kind === 'silent' || kind === 'reported';
+    dot.setAttribute('fill', C.sheet); dot.setAttribute('stroke', kind === 'dry' ? C.ink3 : C.ring); dot.setAttribute('r', solid ? 2.4 : 3);
+    if (kind === 'unknown') dot.setAttribute('stroke-dasharray', '1.5 2');
+    if (!solid) return;
+    const x = P.x(s[1]), y = P.y(s[0]), h = spikeH(s[4]), silent = kind === 'silent';
+    const show = () => {
+      if (my !== gen) return;
+      dot.setAttribute('fill', silent ? C.silent : C.heard); dot.setAttribute('stroke', 'none');
+      const hw = silent ? 4.5 : 3;
+      const p = el('path', {class: 'spk', d: `M${x - hw} ${y}L${x} ${y - h}L${x + hw} ${y}Z`, fill: silent ? C.silent : C.heard, 'fill-opacity': silent ? .88 : .45}, sp);
+      if (silent) sp.appendChild(p); else sp.insertBefore(p, sp.firstChild);
+      if (!instant && !REDUCE) p.animate([{transform: 'scaleY(0)'}, {transform: 'scaleY(1)'}], {duration: 600, easing: 'cubic-bezier(.2,.8,.25,1)'});
+      if (silent) {
+        const near = nearest(s);
+        if (near && step === 2) {
+          const ln = el('line', {x1: x, y1: y, x2: P.x(near.r[1]), y2: P.y(near.r[0]), stroke: C.silent, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: .6}, lk);
+          if (!instant && !REDUCE) ln.animate([{opacity: 0}, {opacity: .6}], {duration: 700, delay: 350, fill: 'backwards'});
+        }
+        if (!instant && !REDUCE) { const halo = g.querySelector('.halo'); halo.setAttribute('opacity', 1); halo.animate([{r: 4, opacity: .9}, {r: 30, opacity: 0}], {duration: 1100, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards'}); }
+        if (audio && !instant) audio.bell();
+        if (step === 2 && deepest.slice(0, P.W < 600 ? 1 : 3).includes(k)) {
+          const right = x > P.W * 0.62, ty = place(x, y - h + 4, right);
+          const tx = el('text', {x: right ? x - 8 : x + 8, y: ty, 'text-anchor': right ? 'end' : 'start', fill: C.silentText, 'font-size': 15, 'font-weight': 700, 'font-family': 'Barlow Condensed,sans-serif', 'paint-order': 'stroke', stroke: C.sheet, 'stroke-width': 4, 'stroke-linejoin': 'round'}, lb);
+          tx.textContent = `${s[4]} in` + (near ? `, nearest report ${Math.round(near.d * 100) * 10} m` : ', no report on the map');
+          if (!instant && !REDUCE) tx.animate([{opacity: 0}, {opacity: 1}], {duration: 500, delay: 450, fill: 'backwards'});
+        }
+      }
+    };
+    if (instant || REDUCE) show(); else setTimeout(() => { if (step >= 2) show(); }, 150 + pos.get(k) * gap);
+  });
+}
+
+let RADIUS = 500;
+const RCOUNT = {250: 8, 500: 5, 1000: 9};
+function kindOf(s) { return s[10] ? (s[RCOUNT[RADIUS]] === 0 ? 'silent' : 'reported') : s[3]; }
+const rlabel = () => RADIUS === 1000 ? '1 km' : `${RADIUS} m`;
+let placed = [];
+function place(x, y) {
+  let yy = y;
+  for (let n = 0; n < 8; n++) {
+    if (!placed.some(b => Math.abs(b.x - x) < 200 && Math.abs(b.y - yy) < 18)) break;
+    yy -= 19;
+  }
+  placed.push({x, y: yy}); return yy;
+}
+
+function nearest(s) {
+  const S = base.storms[i]; let best = null;
+  for (const r of S.reports) { const d = km([s[0], s[1]], r); if (!best || d < best.d) best = {d, r}; }
+  return best;
+}
+
+function stats() {
+  const S = base.storms[i];
+  const fl = S.sensors.filter(s => s[10]).length;
+  const si = S.sensors.filter(s => kindOf(s) === 'silent').length;
+  const top = S.sensors.filter(s => s[7] > 0), hit = top.filter(s => kindOf(s) === 'silent').length;
+  const deep = S.sensors.filter(s => kindOf(s) === 'silent').sort((a, b) => b[4] - a[4])[0];
+  count($('f-fl'), step >= 2 ? fl : null); count($('f-si'), step >= 2 ? si : null);
+  $('f-top').textContent = step >= 3 ? (si ? `${hit} of ${si}` : '0') : '?';
+  drawOverview();
+  document.querySelectorAll('.steps button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === step)));
+  $('say').textContent = step === 1
+    ? `${S.sensors.length} street sensors were in place, drawn as open circles. Their readings stay hidden, as they are to anyone who only sees 311.`
+    : step === 2
+    ? (si ? `${si} of ${fl} measured floods had no street-flooding report within ${rlabel()}. The deepest: ${deep[4]} in at ${deep[2]}. Dashed lines run to the nearest report.` : `Every measured flood in this storm had a report within ${rlabel()}.`)
+    : (top.length ? `A model that never saw this storm's sensor data ranked these 10 quiet sensors first, from radar rain and each sensor's flood history. They include ${hit} of the ${si} silent floods.` : `No quiet sensor had a known reading in this storm, so there was nothing to rank.`);
+  $('key').innerHTML = (step === 1
+    ? `<li><i style="background:${C.ink};opacity:.75;width:6px;height:6px;margin-inline:3px 11px"></i>311 street-flooding report</li><li><i style="border:1.2px solid ${C.ring}"></i>Sensor, reading hidden</li>`
+    : `<li><i class="sq" style="background:${C.silent}"></i>Silent flood: spike height is depth</li><li><i class="sq" style="background:${C.heard};opacity:.5"></i>Flood with a report within ${rlabel()}</li><li><i style="border:1.2px solid ${C.ink3}"></i>Confirmed dry</li><li><i style="border:1.2px dashed ${C.ring}"></i>Too few readings to tell</li>`)
+    + (step === 3 ? `<li><i style="border:2px solid ${C.ink}"></i>Model's top 10 to inspect, with rank</li>` : '');
+  const rk = $('ranks'); rk.innerHTML = '';
+  if (step === 3) top.forEach((s, n) => {
+    const g = el('g', {transform: `translate(${P.x(s[1]).toFixed(1)} ${P.y(s[0]).toFixed(1)})`}, rk);
+    const c = el('circle', {class: 'ring', r: 12, fill: 'none', stroke: C.ink, 'stroke-width': 2}, g);
+    const t = el('text', {x: -15, y: 5, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 700, fill: C.ink, 'font-family': 'Barlow Condensed,sans-serif', 'paint-order': 'stroke', stroke: C.sheet, 'stroke-width': 3}, g); t.textContent = s[7];
+    if (!REDUCE) { g.style.opacity = 0; setTimeout(() => { g.style.opacity = 1; c.animate([{transform: 'scale(2.6)', opacity: 0}, {transform: 'scale(1)', opacity: 1}], {duration: 420, easing: 'ease-out'}); }, n * 80); }
+  });
+}
+
+function count(e, v) {
+  if (v == null) { e.textContent = '?'; return; }
+  if (REDUCE || e.textContent === String(v)) { e.textContent = v; return; }
+  const t0 = performance.now(), dur = 1100;
+  const tickc = () => { const p = Math.min(1, Math.max(0, (performance.now() - t0) / dur)); e.textContent = Math.round(v * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tickc); };
+  requestAnimationFrame(tickc);
+}
+
+function buildHourly() {
+  const S = base.storms[i], st = mo.storms[S.id], n = Math.ceil(span() / 60);
+  const rain = Array.from({length: n}, (_, k) => k < frames.length ? frames[k].peak : 0);
+  const reps = new Array(n).fill(0); st.repT.forEach(t => { const k = Math.min(n - 1, Math.max(0, Math.floor(t / 60))); reps[k]++; });
+  hourly = {n, rain, reps};
+}
+
+function drawSpark() {
+  const W = spark.clientWidth || 300, H = 64; spark.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const {n, rain, reps} = hourly, st = mo.storms[base.storms[i].id];
+  const mr = Math.max(10, ...rain), mp = Math.max(4, ...reps), bw = W / n;
+  const area = rain.map((v, k) => `${(k * bw).toFixed(1)},${(H - 4 - v / mr * (H - 20)).toFixed(1)}`);
+  const px = T / span() * W, rainEnd = st.rainMin / 60 * bw;
+  spark.innerHTML = `<rect x="0" y="0" width="${rainEnd.toFixed(1)}" height="${H}" fill="${C.wet}"/>`
+    + `<polygon points="0,${H - 4} ${area.join(' ')} ${(n * bw).toFixed(1)},${H - 4}" fill="${C.radar}" fill-opacity=".5"/>`
+    + reps.map((v, k) => v ? `<rect x="${(k * bw + bw * .3).toFixed(1)}" y="${(H - 4 - v / mp * (H - 24)).toFixed(1)}" width="${Math.max(1, bw * .4).toFixed(1)}" height="${(v / mp * (H - 24)).toFixed(1)}" fill="${C.ink}" opacity="${(k * bw <= px ? .85 : .2)}"/>` : '').join('')
+    + `<line x1="0" x2="${W}" y1="${H - 4}" y2="${H - 4}" stroke="${C.line}"/>`
+    + `<text x="${Math.min(rainEnd + 6, W - (W < 480 ? 70 : 190))}" y="14" font-size="13" fill="${C.ink2}">${W < 480 ? 'Rain ends' : 'Rain ends; reports keep coming'}</text>`
+    + `<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="0" y2="${H}" stroke="${C.ink}" stroke-width="2"/>`;
+}
+
+function clock() {
+  const st = mo.storms[base.storms[i].id];
+  const t = new Date(Date.parse(st.start) + T * 60000);
+  $('clk').textContent = t.toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'});
+  $('day').textContent = t.toLocaleDateString('en-US', {timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'}) + (T >= st.rainMin ? '. Rain over; reports still arriving' : '');
+  const r = rainNow(); $('rnow').textContent = r.toFixed(0);
+  if (audio) audio.rain(r);
+  $('scrub').value = String(Math.round(T / span() * 1000));
+  drawSpark();
+}
+
+function frame(ts) {
+  if (playing) {
+    const dt = last ? Math.min(ts - last, 100) : 16; last = ts;
+    T = Math.min(span(), T + dt / PLAY_MS * span());
+    drawRadar(); paintReports(false); clock();
+    if (T >= span()) { playing = false; setPlayIcon(); if (!autoRevealed) { autoRevealed = true; setTimeout(() => { if (step === 1) reveal(2); }, 700); } }
+  }
+  requestAnimationFrame(frame);
+}
+
+function drawOverview() {
+  const box = $('ov'); if (!box || !base.overview) return;
+  const narrow = box.clientWidth < 560, all = base.overview, ov = narrow ? all.filter(o => o.floods) : all;
+  const mx = Math.max(...ov.map(o => o.floods), 1), cur = base.storms[i].id;
+  if (box.dataset.mode !== String(narrow)) {
+    box.dataset.mode = String(narrow);
+    box.innerHTML = ov.map(o => {
+      const k = base.storms.findIndex(s => s.id === o.id);
+      const tipT = `${o.date}: ${o.floods} ${o.floods === 1 ? 'flood' : 'floods'} measured, ${o.silent} silent, ${o.deployed} sensors deployed` + (k < 0 ? '' : '. Select to replay');
+      return `<button data-id="${esc(o.id)}" ${k < 0 ? 'disabled' : ''} title="${esc(tipT)}" aria-label="${esc(tipT)}">` +
+        (o.floods ? `<i class="s" style="height:${o.silent / mx * 100}%"></i><i class="f" style="height:${(o.floods - o.silent) / mx * 100}%"></i>` : `<i class="z"></i>`) + `</button>`;
+    }).join('');
+    box.querySelectorAll('button:not(:disabled)').forEach(b => b.onclick = () => { go(base.storms.findIndex(s => s.id === b.dataset.id), true); $('replay').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'start'}); });
+    let yr = '', html = '';
+    ov.forEach((o, k) => { const y = o.date.slice(-4); if (y !== yr) { yr = y; html += `<span style="left:${(k / ov.length * 100).toFixed(2)}%">${narrow ? "'" + y.slice(2) : y}</span>`; } });
+    $('ovx').innerHTML = html;
+    $('ovmax').textContent = `Tallest bar: ${mx} floods` + (narrow ? '. Storms without floods are left out on small screens.' : '');
+  }
+  box.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === cur)));
+}
+
+function drawCase() {
+  const c = base.case, g = $('case'); if (!c) return;
+  const B = C.b;
+  const W = Math.max(g.clientWidth, 320), narrow = W < 600, H = narrow ? 320 : 380, L = 46, R = 16, top = 16;
+  const x = m => L + m / c.minutes * (W - L - R);
+  const rainH = 48, dTop = top + rainH + 28, dBot = H - 130, rTop = H - 88, rBot = H - 30;
+  const dy = v => dBot - v / 20 * (dBot - dTop), ky = k => rTop + k * (rBot - rTop);
+  const t0 = Date.parse(c.start);
+  const tm = (m, o) => new Date(t0 + m * 60000).toLocaleTimeString('en-US', Object.assign({timeZone: 'America/New_York', hour: 'numeric'}, o || {}));
+  const peak = c.depth.reduce((a, d) => d[1] > a[1] ? d : a, c.depth[0]);
+  const line = c.depth.map((d, k) => `${k ? 'L' : 'M'}${x(d[0]).toFixed(1)} ${dy(d[1]).toFixed(1)}`).join('');
+  const area = `M${x(c.depth[0][0])} ${dBot}` + c.depth.map(d => `L${x(d[0]).toFixed(1)} ${dy(d[1]).toFixed(1)}`).join('') + `L${x(c.depth[c.depth.length - 1][0])} ${dBot}Z`;
+  const mr = Math.max(...c.rain.map(r => r[1]), 5);
+  const ticks = [0, 120, 240, 360, 480, 600].filter(m => m <= c.minutes);
+  const lx = Math.min(x(peak[0]) + 10, W - (narrow ? 150 : 200));
+  g.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  g.innerHTML = `
+    ${c.rain.filter(r => r[0] >= 0 && r[0] < c.minutes).map(r => `<rect x="${x(r[0]).toFixed(1)}" y="${top}" width="${Math.max(1, x(60) - x(0) - 2).toFixed(1)}" height="${(r[1] / mr * rainH).toFixed(1)}" fill="${B.rain}" opacity=".85"><title>${esc(tm(r[0]))}: ${esc(r[1])} mm radar rain</title></rect>`).join('')}
+    <text x="${L}" y="${top + rainH + 16}" font-size="13" fill="${B.ink2}">${narrow ? `Radar rain at the sensor, peak ${mr.toFixed(0)} mm/h` : `Radar rainfall at the sensor, mm per hour (wettest hour ${mr.toFixed(0)} mm)`}</text>
+    ${[0, 10, 20].map(v => `<line x1="${L}" x2="${W - R}" y1="${dy(v)}" y2="${dy(v)}" stroke="${v ? B.grid : B.ink2}" stroke-width="${v ? 1 : 1.5}"/><text x="${L - 6}" y="${dy(v) + 4}" font-size="13" text-anchor="end" fill="${B.ink2}">${v} in</text>`).join('')}
+    <path d="${area}" fill="${B.silent}" fill-opacity=".25"/>
+    <path d="${line}" fill="none" stroke="${B.silent}" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="${L}" x2="${W - R}" y1="${dy(4)}" y2="${dy(4)}" stroke="${B.ink2}" stroke-dasharray="3 4"/><text x="${W - R}" y="${dy(4) - 6}" font-size="13" text-anchor="end" fill="${B.ink2}">4 in flood threshold</text>
+    <circle cx="${x(peak[0])}" cy="${dy(peak[1])}" r="4.5" fill="${B.ink}"/>
+    <text x="${lx}" y="${dy(peak[1]) + 5}" font-size="17" font-weight="700" fill="${B.ink}" font-family="Barlow Condensed,sans-serif" paint-order="stroke" stroke="${B.bg}" stroke-width="4">${peak[1].toFixed(1)} in at ${esc(tm(peak[0], {minute: '2-digit'}))}</text>
+    <rect x="${L}" y="${ky(0)}" width="${W - L - R}" height="${(ky(.5) - ky(0)).toFixed(1)}" fill="${B.silent}" opacity=".14"/>
+    <text x="${L + 8}" y="${ky(0) + 16}" font-size="13" font-weight="600" fill="${B.silent}">Within 500 m: no reports</text>
+    <line x1="${L}" x2="${W - R}" y1="${ky(.5)}" y2="${ky(.5)}" stroke="${B.silent}" stroke-opacity=".55"/>
+    ${c.reports.filter(r => r[0] < c.minutes).map(r => `<circle cx="${x(r[0]).toFixed(1)}" cy="${ky(r[1]).toFixed(1)}" r="5" fill="${B.ink}"><title>311 report ${esc(Math.round(r[1] * 1000))} m away at ${esc(tm(r[0], {minute: '2-digit'}))}</title></circle>`).join('')}
+    <text x="${L - 6}" y="${ky(0) + 4}" font-size="13" text-anchor="end" fill="${B.ink2}">0 m</text><text x="${L - 6}" y="${ky(1) + 4}" font-size="13" text-anchor="end" fill="${B.ink2}">1 km</text>
+    <text x="${W - R}" y="${ky(0) - 8}" font-size="13" text-anchor="end" fill="${B.ink2}">${narrow ? '311 reports within 1 km' : 'Each dot: a street-flooding report within 1 km, by distance'}</text>
+    ${ticks.map(m => `<text x="${x(m)}" y="${H - 6}" font-size="13" text-anchor="middle" fill="${B.ink2}">${esc(tm(m))}</text>`).join('')}`;
+  const n500 = c.reports.filter(r => r[1] <= 0.5).length, n1 = c.reports.length, mn = Math.min(...c.reports.map(r => r[1]));
+  $('case-l').textContent = `Oct 30, 2025, at ${c.name}. ${n1} street-flooding reports were filed within 1 km over the next day; the closest was ${Math.round(mn * 1000)} m away, and ${n500 ? n500 : 'none'} within 500 m. If crews follow complaints, nothing pointed here.`;
+}
+
+function setPlayIcon() { $('pi').setAttribute('d', playing ? 'M5 3h4v14H5zM11 3h4v14h-4z' : 'M5 3l12 7-12 7z'); $('playb').setAttribute('aria-label', playing ? 'Pause' : 'Play storm'); }
+
+function hint(text, ms) { const h = $('hint'); h.textContent = text; h.style.opacity = 1; clearTimeout(h._t); if (ms) h._t = setTimeout(() => h.style.opacity = 0, ms); }
+
+function meta() {
+  const S = base.storms[i];
+  $('meta').textContent = `${S.hours} h of rain, wettest hour ${S.peak.toFixed(0)} mm. ${S.reports.length.toLocaleString('en-US')} reports in the storm and the 24 h after.`;
+}
+
+function go(n, autoplay) {
+  i = (n + base.storms.length) % base.storms.length; $('storm').value = String(i);
+  step = 1; T = 0; playing = false; autoRevealed = false; setPlayIcon();
+  decode(mo.storms[base.storms[i].id]); buildHourly(); meta(); build(); drawRadar(); clock(); stats();
+  try { localStorage.setItem('silence-storm', base.storms[i].id); } catch (e) {}
+  try { const u = new URL(location.href); u.searchParams.set('storm', base.storms[i].id); history.replaceState(null, '', u); } catch (e) {}
+  if (autoplay && !REDUCE) { playing = true; last = 0; setPlayIcon(); }
+}
+
+function reveal(s) {
+  if (s >= 2 && T < span()) { T = span(); playing = false; setPlayIcon(); drawRadar(); paintReports(true); clock(); }
+  autoRevealed = true;
+  const before = step; step = s; paintSensors(before >= 2 && s >= 2); stats();
+  if (s === 2 && before < 2) hint('Spikes rise where sensors measured water', 3200);
+}
+
+function restart() { T = 0; step = 1; autoRevealed = false; build(); drawRadar(); clock(); stats(); }
+
+function makeAudio() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  let b = 0; for (let k = 0; k < len; k++) { b = (b + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[k] = b * 3.5; }
+  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 400;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200;
+  const gain = ctx.createGain(); gain.gain.value = 0;
+  const master = ctx.createGain(); master.gain.value = 0.9;
+  src.connect(hp).connect(lp).connect(gain).connect(master).connect(ctx.destination); src.start();
+  let lastTick = 0, lastBell = 0;
+  return {
+    ctx,
+    rain(mm) { gain.gain.setTargetAtTime(0.04 + Math.min(1, mm / 30) * 0.6, ctx.currentTime, 0.4); },
+    tick(n) {
+      const now = ctx.currentTime; if (now - lastTick < 0.06) return; lastTick = now;
+      for (let k = 0; k < n; k++) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 1700 + Math.random() * 900;
+        g.gain.setValueAtTime(0.0001, now + k * 0.03); g.gain.exponentialRampToValueAtTime(0.05, now + k * 0.03 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, now + k * 0.03 + 0.12);
+        o.connect(g).connect(master); o.start(now + k * 0.03); o.stop(now + k * 0.03 + 0.15); }
+    },
+    bell() {
+      const now = ctx.currentTime; if (now - lastBell < 0.09) return; lastBell = now;
+      for (const [f, v] of [[196, .16], [392, .06], [588, .035]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        o.connect(g).connect(master); o.start(now); o.stop(now + 2.3); }
+    }
+  };
+}
+
+function setSnd(on, text) { $('snd-t').textContent = text || (on ? 'Rain sound on' : 'Rain sound off'); $('snd').setAttribute('aria-pressed', String(on)); $('sw').setAttribute('opacity', on ? '1' : '.35'); }
+function soundOn() {
+  try { if (!audio) audio = makeAudio(); else if (audio.ctx.state !== 'running') audio.ctx.resume(); setSnd(true); audio.rain(rainNow()); }
+  catch (e) { setSnd(false, 'Sound unavailable'); }
+}
+$('snd').onclick = () => { if (audio && audio.ctx.state === 'running') { audio.ctx.suspend(); setSnd(false); } else soundOn(); };
+$('playb').onclick = () => {
+  if (!playing && !audio) soundOn();
+  if (T >= span()) restart();
+  playing = !playing; last = 0; setPlayIcon();
+};
+const seek = v => { T = v * span(); playing = false; setPlayIcon(); drawRadar(); paintReports(true); clock(); };
+$('scrub').oninput = e => seek(+e.target.value / 1000);
+spark.addEventListener('pointerdown', e => { const r = spark.getBoundingClientRect(); seek(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))); });
+$('prev').onclick = () => go(i - 1);
+$('next').onclick = () => go(i + 1);
+$('storm').onchange = e => go(+e.target.value);
+document.querySelectorAll('.steps button').forEach(b => b.onclick = () => {
+  const s = +b.dataset.s;
+  if (s === 1) { if (step !== 1 || T >= span()) restart(); if (!REDUCE) { playing = true; last = 0; setPlayIcon(); } }
+  else reveal(s);
+});
+document.querySelectorAll('.rad button').forEach(b => b.onclick = () => {
+  RADIUS = +b.dataset.r;
+  document.querySelectorAll('.rad button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('si-l').textContent = `Silent: no report within ${rlabel()}`;
+  if (step < 2) reveal(2); else { paintSensors(false); stats(); }
+});
+
+function showTip(e) {
+  const g = e.target.closest && e.target.closest('.sn');
+  if (!g || !base) { tip.style.opacity = 0; return; }
+  const s = base.storms[i].sensors[+g.dataset.k];
+  const st = step === 1 ? 'Reading hidden until step 2' : {silent: 'Silent flood', reported: 'Flood, reported nearby', dry: 'Confirmed dry', unknown: 'Too few readings to tell'}[kindOf(s)];
+  const near = step >= 2 && kindOf(s) === 'silent' ? nearest(s) : null;
+  tip.innerHTML = `<b>${esc(s[2])}</b><br>${esc(st)}` + (step >= 2 && s[4] > 0 ? `<br>Peak depth ${esc(s[4])} in` : '') +
+    `<br>Reports within 250 m, 500 m, 1 km: ${esc(s[8])}, ${esc(s[5])}, ${esc(s[9])}` + (near ? `<br>Nearest report: ${esc(Math.round(near.d * 100) * 10)} m` : '') + (s[6] != null ? `<br>Radar rain over the storm: ${esc(s[6])} mm` : '') + (step === 3 && s[7] ? `<br>Model rank: ${esc(s[7])}` : '');
+  const r = view.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(e.clientX - r.left + 14, r.width - 268)) + 'px';
+  tip.style.top = Math.min(e.clientY - r.top + 14, r.height - 130) + 'px';
+  tip.style.opacity = 1;
+}
+svg.addEventListener('pointermove', showTip);
+svg.addEventListener('pointerdown', showTip);
+svg.addEventListener('pointerleave', () => tip.style.opacity = 0);
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('select,input,button,a')) return;
+  if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1);
+  if (e.key === ' ' && e.target === document.body) { e.preventDefault(); $('playb').click(); }
+});
+
+const ro = new ResizeObserver(() => { if (!base || !mo) return; fit(); build(); paintSensors(true); drawRadar(); stats(); drawSpark(); });
+new ResizeObserver(() => { if (base) drawOverview(); }).observe($('ov'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (!base || !mo) return;
+  readC(); decode(mo.storms[base.storms[i].id]); build(); paintSensors(true); drawRadar(); stats(); drawSpark(); drawCase();
+});
+$('say').textContent = 'Loading 27 storms and radar…';
+Promise.all([fetch('data.json').then(r => r.json()), fetch('motion.json').then(r => r.json())]).then(([d, m]) => {
+  base = d; mo = m;
+  $('storm').innerHTML = d.storms.map((s, k) => `<option value="${k}">${esc(s.date)}</option>`).join('');
+  let start = d.storms.findIndex(s => s.id === 'S20251030');
+  try { const k = d.storms.findIndex(s => s.id === localStorage.getItem('silence-storm')); if (k >= 0) start = k; } catch (e) {}
+  try { const k = d.storms.findIndex(s => s.id === new URL(location.href).searchParams.get('storm')); if (k >= 0) start = k; } catch (e) {}
+  fit(); go(Math.max(start, 0), true); ro.observe(view); drawCase(); new ResizeObserver(drawCase).observe($('case')); requestAnimationFrame(frame);
+  if (!REDUCE) hint('Playing the storm. Tap the speaker for rain sound.', 4500);
+}).catch(() => { $('say').textContent = 'The storm data did not load. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>

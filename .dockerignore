@@ -1,0 +1,16 @@
+.git
+.venv
+.demo
+.check
+.local
+.env*
+**/__pycache__
+mlruns
+mlartifacts
+data
+!data
+data/*/*
+!data/*/.gitkeep
+reports/generated/DEVELOPMENT
+*.log
+*.db
