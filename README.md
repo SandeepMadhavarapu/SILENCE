@@ -1,5 +1,7 @@
 ![SILENCE system flow](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/field/system0.gif)
 
+[**Live demo**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Inspect architecture](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0) · [Reproduce results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0/run) · [Try an edge case](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/0)
+
 <details>
 <summary>Engineering X-ray · Architecture, trade-offs and tests</summary>
 
