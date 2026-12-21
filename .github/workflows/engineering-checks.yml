@@ -13,5 +13,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install -e . pytest 'numpy<3' 'pandas<3' scikit-learn scipy pyarrow 'fastapi==0.115.14' 'httpx==0.28.1'
+      - run: python -m pip install -e . pytest matplotlib 'numpy<3' 'pandas<3' scikit-learn scipy pyarrow 'fastapi==0.115.14' 'httpx==0.28.1'
+      - name: Build the synthetic replay fixture
+        run: python -m lab.run --mode storm
       - run: python -m pytest tests benchmark -q
