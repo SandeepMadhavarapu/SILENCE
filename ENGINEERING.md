@@ -19,11 +19,16 @@ To prevent data leakage, SILENCE holds out a storm at a time, excludes target se
 
 ## Reproduce a check
 
-Start in the repository root after completing the README setup. Use a Python environment with the project dependencies.
+[Configure a Codespace](https://codespaces.new/SandeepMadhavarapu/SILENCE) · [Clean runner logs](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/reproduce.yml)
+
+From the repository root, use Python 3.12 in a fresh virtual environment and a Bash shell. Codespaces runs the installation line during setup. Check your account quota before starting a workspace.
 
 ```sh
-python -m pytest tests benchmark -q
+python -m pip install -e . 'pytest>=8,<10' 'fastapi==0.115.14' 'httpx==0.28.1'
+python -m lab.run --mode storm && python -m pytest tests benchmark -q
 ```
+
+The storm command creates a synthetic replay. It does not rerun the published NYC analysis.
 
 Change a matching radius and verify which events move between reported and silent. Keep the five reserved storms out of development.
 
