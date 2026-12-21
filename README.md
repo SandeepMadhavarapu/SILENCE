@@ -33,13 +33,22 @@ In an exploratory ranking of streets with no reports, radar and sensor history p
 **Interactive replay:** open `site/index.html` through any local web server (`python -m http.server -d site`), pick a storm, and reveal what the sensors measured. Rebuild its data with `python scripts/build_replay_data.py` then `python scripts/build_replay_motion.py` and `python scripts/build_replay_extras.py`.
 
 ## Run it
+
+For the automated checks, use Python 3.12 and the [workflow dependency list](.github/workflows/engineering-checks.yml). Generate the synthetic replay first. It supplies the test API and is separate from the observed flood analysis.
+
+```sh
+python -m lab.run --mode storm
+python -m pytest tests benchmark -q
+```
+
+### Reproduce the observed analysis
+
     python -m lab.ingest --end 2026-12-19   # FloodNet, rainfall, storm catalogue
     python -m lab.radar                     # MRMS radar rainfall for every storm hour
     python -m lab.pilot                     # silent floods, uptime, feasibility gates
     python -m lab.screen                    # exploratory model screen
     python -m lab.pilot --storm-mm 5 --flood-in 2   # expanded variant (Amendment A1)
     python -m lab.screen expanded-5mm-2in
-    python -m pytest tests benchmark -q     # 78 tests
 
 Results land in `reports/generated/threshold-4in/DEVELOPMENT/pilot/report.md`.
 
