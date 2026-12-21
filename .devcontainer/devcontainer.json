@@ -1,0 +1,12 @@
+{
+  "name": "SILENCE · Reproduction",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "postCreateCommand": "python -m pip install -e . 'pytest>=8,<10' 'fastapi==0.115.14' 'httpx==0.28.1'",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "ENGINEERING.md"
+      ]
+    }
+  }
+}
