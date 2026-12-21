@@ -11,6 +11,8 @@ flowchart LR
  A["FloodNet + 311"] --> B["Match by storm"] --> C["Rank inspections"]
 ```
 
+To prevent data leakage, SILENCE holds out a storm at a time, excludes target sensor readings from predictors and builds history only from earlier storms. The five most recent storms are reserved.
+
 ## Evidence and scope
 
 76 of 209 qualifying flood detections had no nearby report. The added value of reporting context was inconclusive. This is a project snapshot. Use the repository’s Actions history for recent automated checks.
