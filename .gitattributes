@@ -1,0 +1,4 @@
+# Single-file replay builds with inlined data: keep them out of the language stats
+Open-Replay.html linguist-generated=true
+web/index.html linguist-generated=true
+site/** linguist-generated=true
