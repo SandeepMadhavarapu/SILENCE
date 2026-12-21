@@ -1,4 +1,17 @@
-![SILENCE project overview](docs/project-banner.svg)
+![SILENCE system flow](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/field/system0.gif)
+
+<details>
+<summary>Engineering X-ray · Architecture, trade-offs and tests</summary>
+
+Flood reports depend on people making a call. I matched sensor events with reports and built a replay so readers can change the matching window.
+
+**Design decision** — A quiet sensor can mean no flooding, no report or a gap in coverage. I held out entire storms and kept the target sensor out of predictors.
+
+**Evidence** — Across 59 storms, 76 of 209 qualifying floods had no nearby report. Only 19 storms contributed to the primary ranking score. [Robustness table](docs/robustness.md)
+
+**Try it** — Change the radius in the [replay](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) and inspect which events change category. [Setup and test commands](ENGINEERING.md#reproduce-a-check) · [Static system diagram](docs/project-banner.svg)
+
+</details>
 
 [Research lab](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/research.html) · [Storm replay](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Engineering guide](ENGINEERING.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
