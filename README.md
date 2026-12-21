@@ -1,3 +1,7 @@
+![SILENCE project overview](docs/project-banner.svg)
+
+[Research lab](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/research.html) · [Storm replay](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Engineering guide](ENGINEERING.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 # SILENCE: finding the floods nobody reports
 
 **Question.** NYC directs flood response partly by 311 complaints. When a street floods and nobody reports it, does the city ever know? And can reporting context help find those floods with a fixed inspection budget?
