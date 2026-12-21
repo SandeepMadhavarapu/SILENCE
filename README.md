@@ -1,4 +1,8 @@
-![SILENCE system flow](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/field/system0.gif)
+[![Hold out whole storms · animated illustration](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/covers/1.gif)](engineering/decisions/01.md)
+
+[Explore 27 storm maps](engineering/maps/) · [Unmatched floods](engineering/maps/silent.geojson)
+
+[**Engineering challenge**](engineering/decisions/01.md) · [View data](engineering/results.csv) · [Inspect code](https://github.com/SandeepMadhavarapu/SILENCE/blob/b64eea23cf0c2256364b7d36cbad3ac697157903/lab/run.py#L11-L25) · [Run checks](engineering/decisions/01.md#reproduce)
 
 [**Live demo**](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/replay/) · [Inspect architecture](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0) · [Reproduce results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/0/run) · [Try an edge case](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/0)
 
